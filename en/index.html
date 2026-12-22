@@ -61,8 +61,9 @@
       <div><dt>Edits like Excel</dt><dd>Type in the cell, copy and paste from Excel, insert and duplicate rows. Undo works even after saving.</dd></div>
       <div><dt>Checks every value</dt><dd>Text cannot get into a number column. An ambiguous date such as 03/04/2026 is never guessed: the editor asks you to make it clear.</dd></div>
       <div><dt>Imports CSV</dt><dd>Detects encoding, separator, number and date formats. ZIP codes keep their leading zeros.</dd></div>
+      <div><dt>Made for datasets</dt><dd>Imports and exports JSONL, shows prompts and conversations in full, summarizes embeddings and finds duplicate rows.</dd></div>
       <div><dt>Opens nested structures</dt><dd>Structs, lists and maps can be read and edited as JSON.</dd></div>
-      <div><dt>Saves without risking the file</dt><dd>Writes a temporary copy first, checks it, and only then replaces the original, which is kept as .bak.</dd></div>
+      <div><dt>Saves without risking the file</dt><dd>Writes a temporary copy first, checks it, and only then replaces the original, which is kept as .bak. Warns you if another program changed the file, and recovers your changes after a crash.</dd></div>
     </dl>
     <figure>
       <img src="../img/parquet-edit-en.png" width="1180" height="640" loading="lazy" alt="Parquet Edit with 250,000 orders filtered by city, a changed cell in yellow and a new row in green">
@@ -74,7 +75,7 @@
     <div>
       <h2>When you need something else</h2>
       <p>The whole file is loaded into memory: if it is larger than your RAM, use DuckDB.</p>
-      <p>Do not edit individual files of a Delta, Iceberg or Hudi table here: the table log would no longer match.</p>
+      <p>Files of a Delta, Iceberg or Hudi table open read-only: use the table's own engine to change them.</p>
     </div>
     <div>
       <h2>Free and open source</h2>

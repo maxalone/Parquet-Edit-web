@@ -61,8 +61,9 @@
       <div><dt>Modifica come in Excel</dt><dd>Scrivi nella cella, copia e incolla da Excel, inserisci e duplica righe. Annulla funziona anche dopo il salvataggio.</dd></div>
       <div><dt>Controlla ogni valore</dt><dd>Un testo in una colonna numerica non entra. Date come 31/12/2026 e numeri come 3,14 sì, convertiti nel tipo giusto.</dd></div>
       <div><dt>Importa i CSV</dt><dd>Riconosce codifica, separatore e virgola decimale. I CAP tengono lo zero iniziale e la provincia NA resta Napoli.</dd></div>
+      <div><dt>Pensato per i dataset</dt><dd>Importa ed esporta JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova le righe duplicate.</dd></div>
       <div><dt>Apre le strutture annidate</dt><dd>Struct, liste e mappe si leggono e si modificano come JSON.</dd></div>
-      <div><dt>Salva senza rischiare il file</dt><dd>Scrive prima una copia temporanea, la verifica e solo dopo sostituisce l'originale, che resta come .bak.</dd></div>
+      <div><dt>Salva senza rischiare il file</dt><dd>Scrive prima una copia temporanea, la verifica e solo dopo sostituisce l'originale, che resta come .bak. Avvisa se un altro programma ha cambiato il file e recupera le modifiche dopo un'interruzione.</dd></div>
     </dl>
     <figure>
       <img src="img/parquet-edit.png" width="1180" height="640" loading="lazy" alt="Parquet Edit con 250.000 ordini filtrati per città, due celle modificate in giallo e una riga nuova in verde">
@@ -74,7 +75,7 @@
     <div>
       <h2>Quando serve altro</h2>
       <p>Il file viene caricato tutto in memoria: se è più grande della RAM, usa DuckDB.</p>
-      <p>Non modificare qui i singoli file di una tabella Delta, Iceberg o Hudi: il registro della tabella non combacerebbe più.</p>
+      <p>I file di una tabella Delta, Iceberg o Hudi si aprono in sola lettura: per cambiarli usa il motore della tabella.</p>
     </div>
     <div>
       <h2>Gratuito e open source</h2>
