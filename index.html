@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parquet Edit, l'editor di file Parquet per Windows</title>
+<meta name="description" content="Apri, modifica e salva file Parquet come in un foglio di calcolo. Importa CSV, controlla i tipi, conserva lo schema. Gratuito e open source, per Windows.">
+<link rel="canonical" href="https://parquetedit.tangram.page/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Parquet Edit">
+<meta property="og:description" content="Apri, modifica e salva file Parquet come in un foglio di calcolo. Gratuito e open source, per Windows.">
+<meta property="og:url" content="https://parquetedit.tangram.page/">
+<meta property="og:image" content="https://parquetedit.tangram.page/img/parquet-edit.png">
+</head>
+<body>
+<header class="hero">
+  <div class="bar">
+    <img src="img/icon.png" alt="" width="36" height="36">
+    <span>Parquet Edit</span>
+    <nav aria-label="Principale">
+      <a href="#funzioni">Funzioni</a>
+      <a href="https://github.com/maxalone/Parquet-Edit">GitHub</a>
+    </nav>
+  </div>
+  <div class="pitch">
+    <h1><span>Apri il Parquet.</span> <span>Cambia una cella.</span> <span>Salva.</span></h1>
+    <p>Parquet Edit è un editor per Windows che apre i file Parquet come un foglio di calcolo e ne conserva tipi, schema e metadati.</p>
+    <div class="actions">
+      <!-- Quando l'app è approvata, sostituire lo span con:
+      <a class="button" href="https://apps.microsoft.com/detail/9N03N290FCQT">Scarica dal Microsoft Store</a> -->
+      <span class="soon">In arrivo sul Microsoft Store</span>
+      <a href="https://github.com/maxalone/Parquet-Edit">Guarda il codice su GitHub</a>
+    </div>
+  </div>
+  <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
+    <div class="app-top">
+      <strong id="file">ordini.parquet</strong>
+      <button type="button" id="undo" disabled>Annulla</button>
+      <button type="button" id="save" disabled>Salva</button>
+    </div>
+    <div class="scroll"><table class="grid" id="grid"></table></div>
+    <div class="status" id="status" role="status">Provala: clicca una cella e scrivi. Nella colonna «data» prova 31/12/2026, poi prova «domani».</div>
+  </div>
+</header>
+
+<main>
+  <section id="funzioni">
+    <h2>Quello che ti aspetti, sui dati veri</h2>
+    <dl class="facts">
+      <div><dt>Modifica come in Excel</dt><dd>Scrivi nella cella, copia e incolla da Excel, inserisci e duplica righe. Annulla funziona anche dopo il salvataggio.</dd></div>
+      <div><dt>Controlla ogni valore</dt><dd>Un testo in una colonna numerica non entra. Date come 31/12/2026 e numeri come 3,14 sì, convertiti nel tipo giusto.</dd></div>
+      <div><dt>Importa i CSV</dt><dd>Riconosce codifica, separatore e virgola decimale. I CAP tengono lo zero iniziale e la provincia NA resta Napoli.</dd></div>
+      <div><dt>Apre le strutture annidate</dt><dd>Struct, liste e mappe si leggono e si modificano come JSON.</dd></div>
+      <div><dt>Salva senza rischiare il file</dt><dd>Scrive prima una copia temporanea, la verifica e solo dopo sostituisce l'originale, che resta come .bak.</dd></div>
+    </dl>
+    <figure>
+      <img src="img/parquet-edit.png" width="1180" height="640" loading="lazy" alt="Parquet Edit con 250.000 ordini filtrati per città, due celle modificate in giallo e una riga nuova in verde">
+      <figcaption>250.000 righe filtrate e ordinate. In giallo le celle modificate, in verde la riga nuova.</figcaption>
+    </figure>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Quando serve altro</h2>
+      <p>Il file viene caricato tutto in memoria: se è più grande della RAM, usa DuckDB.</p>
+      <p>Non modificare qui i singoli file di una tabella Delta, Iceberg o Hudi: il registro della tabella non combacerebbe più.</p>
+    </div>
+    <div>
+      <h2>Gratuito e open source</h2>
+      <p>Il codice è su GitHub con licenza Apache 2.0. Puoi leggerlo, modificarlo e <a href="https://github.com/maxalone/Parquet-Edit/issues">segnalare un problema</a>.</p>
+      <p>I tuoi file restano sul tuo computer: l'app non raccoglie e non invia dati.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Creato da <a href="https://tangram.page">Massimo Camplone</a></span>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/maxalone/Parquet-Edit/issues">Assistenza</a>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>
