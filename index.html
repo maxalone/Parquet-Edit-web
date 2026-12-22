@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parquet Edit, l'editor di file Parquet per Windows</title>
-<meta name="description" content="Apri, modifica e salva file Parquet come in un foglio di calcolo. Importa CSV, controlla i tipi, conserva lo schema. Gratuito e open source, per Windows.">
+<title>Parquet Edit, l'editor di file Parquet per Windows e Linux</title>
+<meta name="description" content="Apri, modifica e salva file Parquet come in un foglio di calcolo. Importa CSV, controlla i tipi, conserva lo schema. Gratuito e open source, per Windows e Linux.">
 <link rel="canonical" href="https://parquetedit.tangram.page/">
 <link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/">
 <link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Parquet Edit">
-<meta property="og:description" content="Apri, modifica e salva file Parquet come in un foglio di calcolo. Gratuito e open source, per Windows.">
+<meta property="og:description" content="Apri, modifica e salva file Parquet come in un foglio di calcolo. Gratuito e open source, per Windows e Linux.">
 <meta property="og:url" content="https://parquetedit.tangram.page/">
 <meta property="og:image" content="https://parquetedit.tangram.page/img/parquet-edit.png">
 </head>
@@ -28,6 +28,7 @@
     <img src="img/icon.png" alt="" width="36" height="36">
     <span>Parquet Edit</span>
     <nav aria-label="Principale">
+      <a href="#per-chi">A chi serve</a>
       <a href="#funzioni">Funzioni</a>
       <a href="https://github.com/maxalone/Parquet-Edit">GitHub</a>
       <a href="en/" hreflang="en" lang="en" data-lang="en">English</a>
@@ -35,11 +36,12 @@
   </div>
   <div class="pitch">
     <h1><span>Apri il Parquet.</span> <span>Cambia una cella.</span> <span>Salva.</span></h1>
-    <p>Parquet Edit è un editor per Windows che apre i file Parquet come un foglio di calcolo e ne conserva tipi, schema e metadati.</p>
+    <p>Parquet Edit è un editor per Windows e Linux che apre i file Parquet come un foglio di calcolo e ne conserva tipi, schema e metadati.</p>
     <div class="actions">
       <!-- Quando l'app è approvata, sostituire lo span con:
       <a class="button" href="https://apps.microsoft.com/detail/9N03N290FCQT">Scarica dal Microsoft Store</a> -->
       <span class="soon">In arrivo sul Microsoft Store</span>
+      <a href="https://github.com/maxalone/Parquet-Edit/releases/latest">Scarica per Linux (AppImage)</a>
       <a href="https://github.com/maxalone/Parquet-Edit">Guarda il codice su GitHub</a>
     </div>
   </div>
@@ -55,6 +57,30 @@
 </header>
 
 <main>
+  <section id="per-chi">
+    <h2>A chi è utile</h2>
+    <dl class="facts">
+      <div><dt>Chi prepara dataset per l'AI</dt><dd>Leggi gli esempi uno per uno, correggi un'etichetta, togli i duplicati e riesporta in JSONL senza scrivere uno script.</dd></div>
+      <div><dt>Chi gestisce pipeline di dati</dt><dd>Apri il file che ha fatto fallire il caricamento, trova il valore sbagliato e sistemalo. Tipi e schema restano quelli attesi.</dd></div>
+      <div><dt>Chi analizza dati e lavora in Excel</dt><dd>Un collega ti manda un .parquet ed Excel non lo apre con un doppio clic: qui lo filtri, lo modifichi e, se serve, lo esporti in CSV.</dd></div>
+      <div><dt>Chi conserva grandi archivi in CSV</dt><dd>Importali e salvali in Parquet: occupano meno spazio e ogni colonna mantiene il suo tipo.</dd></div>
+    </dl>
+  </section>
+
+  <section id="spazio">
+    <h2>Gli stessi dati, in molto meno spazio</h2>
+    <p class="lead">Un CSV ripete ogni valore per esteso. Il Parquet comprime colonna per colonna, quindi rende di più quando i valori si ripetono: date, città, categorie, codici.</p>
+    <table class="sizes">
+      <thead><tr><th scope="col">Dati</th><th scope="col">CSV</th><th scope="col">Parquet</th><th scope="col">Spazio risparmiato</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://github.com/pcm-dpc/COVID-19">Dati COVID-19 per provincia</a>, Protezione Civile</th><td>25,2 MB</td><td>1,3 MB</td><td class="saved"><span style="--s:95%">95%</span></td></tr>
+        <tr><th scope="row"><a href="https://github.com/owid/covid-19-data">Dati COVID-19 nel mondo</a>, Our World in Data</th><td>98,4 MB</td><td>12,6 MB</td><td class="saved"><span style="--s:87%">87%</span></td></tr>
+        <tr><th scope="row"><a href="https://github.com/davidmegginson/ourairports-data">Aeroporti del mondo</a>, OurAirports</th><td>12,8 MB</td><td>6,3 MB</td><td class="saved"><span style="--s:51%">51%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">File pubblici importati e salvati con Parquet Edit, compressione Snappy (quella predefinita). Se i valori sono quasi tutti diversi, come negli aeroporti, il risparmio è minore. Anche un CSV zippato occupa poco, ma va decompresso tutto per leggerlo e non conserva i tipi.</p>
+  </section>
+
   <section id="funzioni">
     <h2>Quello che ti aspetti, sui dati veri</h2>
     <dl class="facts">

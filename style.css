@@ -94,6 +94,16 @@ main > section { width: var(--page); margin-inline: auto; padding-top: clamp(4re
 .facts div { display: grid; grid-template-columns: 17rem 1fr; gap: .25rem 2rem; padding-block: 1.15rem; border-top: 1px solid var(--line); }
 .facts dt { font-weight: 700; }
 .facts dd { margin: 0; max-width: 40rem; }
+.sizes { width: 100%; margin-top: 2.25rem; border-collapse: collapse; }
+.sizes th, .sizes td { padding: .9rem 1rem .9rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
+.sizes thead th { border-top: 0; padding-block: .4rem; font-size: .95rem; color: var(--ink-soft); }
+.sizes th:nth-child(2), .sizes th:nth-child(3), .sizes td:nth-child(2), .sizes td:nth-child(3) { text-align: right; white-space: nowrap; }
+.sizes th:last-child, .sizes td:last-child { width: 34%; padding: 0 0 0 1.5rem; }
+.sizes .saved span {
+  display: block; padding: .4rem .75rem; border-radius: 5px; font-weight: 700;
+  background: linear-gradient(var(--amber) 0 0) left / var(--s) 100% no-repeat #eef2fb;
+}
+.note { max-width: 46rem; margin-top: 1rem; font-size: .95rem; color: var(--ink-soft); }
 figure { margin: 2.25rem 0 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid #b9c6e4; border-radius: 10px; }
 figcaption { margin-top: .75rem; font-size: .95rem; color: var(--ink-soft); }
@@ -116,4 +126,12 @@ footer span { margin-right: auto; }
   .bar nav a[href^="#"] { display: none; }
   .bar > span { white-space: nowrap; }
   .hero { background-size: 100% calc(100% - 7rem); }
+  .sizes thead { position: absolute; clip-path: inset(50%); }
+  .sizes tr { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .sizes tbody th, .sizes td { border: 0; padding: .15rem 0; }
+  .sizes tbody th, .sizes td:last-child { grid-column: 1 / -1; width: auto; padding-inline: 0; }
+  .sizes td:nth-child(3) { text-align: left; }
+  .sizes td:nth-child(3)::before { content: "→ "; }
+  .sizes .saved span::after { content: " in meno"; }
+  :lang(en) .sizes .saved span::after { content: " less"; }
 }

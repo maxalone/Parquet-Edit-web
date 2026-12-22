@@ -6,4 +6,8 @@ Le pagine italiane sono nella radice, quelle inglesi in `en/`. `lang.js` apre al
 
 Quando l'app è approvata, in `index.html` e `en/index.html` sostituire "In arrivo sul Microsoft Store" con il link già pronto nel commento.
 
+Il link «Scarica per Linux» porta all'ultima release su GitHub: pubblicare la release prima del sito.
+
+I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.
+
 Font: Schibsted Grotesk, licenza SIL OFL (`fonts/OFL.txt`).
