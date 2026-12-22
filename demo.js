@@ -1,18 +1,20 @@
 // Griglia dimostrativa: riproduce le regole di modifica di Parquet Edit. Non invia né conserva dati.
 (() => {
+  const en = document.documentElement.lang === "en";
+  const t = (it, eng) => (en ? eng : it);
   const cols = [
-    { name: "cliente", type: "testo" },
-    { name: "data", type: "data", num: true },
-    { name: "importo", type: "decimale, 2 cifre", num: true },
-    { name: "pagato", type: "booleano" },
-    { name: "note", type: "testo" },
+    { name: t("cliente", "customer"), type: t("testo", "text") },
+    { name: t("data", "date"), type: t("data", "date"), num: true },
+    { name: t("importo", "amount"), type: t("decimale, 2 cifre", "decimal, 2 digits"), num: true },
+    { name: t("pagato", "paid"), type: t("booleano", "boolean") },
+    { name: t("note", "notes"), type: t("testo", "text") },
   ];
   const rows = [
     ["Libreria Aterno", "2026-11-03", "128.40", "true", null],
-    ["Studio Marsica", "2026-11-05", "2450.00", "false", "saldo a dicembre"],
+    ["Studio Marsica", "2026-11-05", "2450.00", "false", t("saldo a dicembre", "balance due in December")],
     ["Forno Colle", "2026-11-09", "36.75", "true", null],
     ["Officina Sirente", "2026-11-12", "890.10", "false", null],
-    ["Vivaio Majella", "2026-11-18", null, "true", "da verificare"],
+    ["Vivaio Majella", "2026-11-18", null, "true", t("da verificare", "to be checked")],
   ];
   const saved = rows.map((r) => [...r]);
   const history = [];
@@ -25,21 +27,26 @@
     if (s === "" || s.toUpperCase() === "NULL") return { v: null };
     if (c === 1) {
       const it = s.match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/), iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      const [y, m, d] = it ? [it[3], it[2], it[1]] : iso ? iso.slice(1) : [];
-      const t = new Date(Date.UTC(+y, m - 1, +d));
-      if (y && t.getUTCMonth() === m - 1 && t.getUTCDate() === +d)
+      let [y, m, d] = it ? [it[3], it[2], it[1]] : iso ? iso.slice(1) : [];
+      // in inglese l'ordine giorno/mese non si indovina, come nell'app
+      if (en && it && !s.includes(".") && +d <= 12) {
+        if (+m <= 12 && +d !== +m) return { e: `“${s}” is ambiguous: day/month or month/day? Example: 2026-12-31` };
+        [m, d] = [d, m];
+      }
+      const when = new Date(Date.UTC(+y, m - 1, +d));
+      if (y && when.getUTCMonth() === m - 1 && when.getUTCDate() === +d)
         return { v: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` };
-      return { e: `«${s}» non è una data. Esempio: 2026-12-31 oppure 31/12/2026` };
+      return { e: t(`«${s}» non è una data. Esempio: 2026-12-31 oppure 31/12/2026`, `“${s}” is not a date. Example: 2026-12-31`) };
     }
     if (c === 2) {
-      const n = s.replace(",", ".");
+      const n = !en ? s.replace(",", ".") : /^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(s) ? s.replaceAll(",", "") : s;
       if (/^[-+]?\d{1,8}(\.\d{1,2})?$/.test(n)) return { v: Number(n).toFixed(2) };
-      return { e: `«${s}» non è un numero valido per questa colonna. Esempio: 123,45` };
+      return { e: t(`«${s}» non è un numero valido per questa colonna. Esempio: 123,45`, `“${s}” is not a valid number for this column. Example: 123.45`) };
     }
     const low = s.toLowerCase();
-    if (["true", "1", "si", "sì", "vero"].includes(low)) return { v: "true" };
+    if (["true", "1", "si", "sì", "vero", "yes"].includes(low)) return { v: "true" };
     if (["false", "0", "no", "falso"].includes(low)) return { v: "false" };
-    return { e: `«${s}» non è un booleano. Esempio: true / false, sì / no` };
+    return { e: t(`«${s}» non è un booleano. Esempio: true / false, sì / no`, `“${s}” is not a boolean. Example: true / false, yes / no`) };
   }
 
   function say(text, bad) {
@@ -53,7 +60,7 @@
     b.type = "button";
     b.textContent = v === null ? "NULL" : v || "\u00a0";
     b.classList.toggle("null", v === null);
-    b.setAttribute("aria-label", `${cols[c].name}, riga ${r + 1}: ${v === null ? "NULL" : v || "vuoto"}. Modifica`);
+    b.setAttribute("aria-label", `${cols[c].name}, ${t("riga", "row")} ${r + 1}: ${v === null ? "NULL" : v || t("vuoto", "empty")}. ${t("Modifica", "Edit")}`);
     b.addEventListener("click", () => edit(r, c));
     td.replaceChildren(b);
     td.classList.toggle("edited", v !== saved[r][c]);
@@ -64,14 +71,14 @@
     const dirty = rows.some((r, i) => r.some((v, j) => v !== saved[i][j]));
     $("undo").disabled = !history.length;
     $("save").disabled = !dirty;
-    $("file").textContent = "ordini.parquet" + (dirty ? " *" : "");
+    $("file").textContent = t("ordini", "orders") + ".parquet" + (dirty ? " *" : "");
   }
 
   function edit(r, c) {
     const td = grid.tBodies[0].rows[r].cells[c + 1], old = rows[r][c], input = document.createElement("input");
     let done = false;
     input.value = old ?? "";
-    input.setAttribute("aria-label", `${cols[c].name}, riga ${r + 1}`);
+    input.setAttribute("aria-label", `${cols[c].name}, ${t("riga", "row")} ${r + 1}`);
     input.setAttribute("aria-describedby", "status");
     input.autocomplete = "off";
     td.replaceChildren(input);
@@ -90,9 +97,10 @@
         if (p.v !== old) {
           history.push([r, c, old]);
           rows[r][c] = p.v;
-          say(`Modificata «${cols[c].name}», riga ${r + 1}. Salva per confermare, Annulla per tornare indietro.`);
-        } else say("Nessuna modifica.");
-      } else say("Clicca una cella e scrivi. Invio conferma, Esc annulla.");
+          say(t(`Modificata «${cols[c].name}», riga ${r + 1}. Salva per confermare, Annulla per tornare indietro.`,
+            `Changed “${cols[c].name}”, row ${r + 1}. Save to confirm, Undo to go back.`));
+        } else say(t("Nessuna modifica.", "No changes."));
+      } else say(t("Clicca una cella e scrivi. Invio conferma, Esc annulla.", "Click a cell and type. Enter confirms, Esc cancels."));
       done = true;
       const b = paint(r, c);
       refresh();
@@ -111,7 +119,7 @@
 
   const head = grid.createTHead().insertRow();
   const corner = document.createElement("th");
-  corner.innerHTML = '<span style="position:absolute;clip-path:inset(50%)">Riga</span>';
+  corner.innerHTML = '<span style="position:absolute;clip-path:inset(50%)">' + t("Riga", "Row") + "</span>";
   head.append(corner);
   for (const c of cols) {
     const th = document.createElement("th"), small = document.createElement("small");
@@ -138,12 +146,13 @@
     const b = paint(h[0], h[1]);
     refresh();
     b.focus();
-    say(`Annullata la modifica a «${cols[h[1]].name}», riga ${h[0] + 1}.`);
+    say(t(`Annullata la modifica a «${cols[h[1]].name}», riga ${h[0] + 1}.`, `Undid the change to “${cols[h[1]].name}”, row ${h[0] + 1}.`));
   });
   $("save").addEventListener("click", () => {
     rows.forEach((r, i) => r.forEach((v, j) => { saved[i][j] = v; }));
     rows.forEach((r, i) => r.forEach((_, j) => paint(i, j)));
     refresh();
-    say("Salvato. Qui è solo una prova; nell'app la versione precedente resterebbe come .bak.");
+    say(t("Salvato. Qui è solo una prova; nell'app la versione precedente resterebbe come .bak.",
+      "Saved. This is only a demo; in the app the previous version would be kept as .bak."));
   });
 })();

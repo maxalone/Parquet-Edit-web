@@ -113,5 +113,7 @@ footer span { margin-right: auto; }
 @media (max-width: 44rem) {
   .facts div, .two { grid-template-columns: 1fr; }
   .bar nav { gap: 1rem; }
+  .bar nav a[href^="#"] { display: none; }
+  .bar > span { white-space: nowrap; }
   .hero { background-size: 100% calc(100% - 7rem); }
 }
