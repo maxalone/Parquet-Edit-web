@@ -13,6 +13,22 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#2563eb">
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://sg-matomo.azurewebsites.net/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '3']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
 </head>
 <body>
 <header class="plain-bar"><div class="bar">
@@ -27,12 +43,13 @@
   <p>L'app conserva la posizione della finestra, l'elenco dei file recenti, l'ultima cartella usata e le preferenze. In caso di errore scrive un registro nella cartella temporanea.</p>
   <p>Mentre ci sono modifiche non salvate, dalla versione 1.3.0 l'app tiene una copia di recupero dei dati in una cartella locale del tuo profilo utente. La elimina quando salvi o scarti le modifiche. Puoi disattivarla dal menu File.</p>
   <p>Al salvataggio crea una copia .bak accanto al file. Puoi disattivarla dal menu File.</p>
-  <h2>Cosa non c'è</h2>
+  <h2>Cosa non c'è nell'app</h2>
   <p>Nessuna pubblicità, nessuna telemetria, nessun tracciamento e nessun account.</p>
   <h2>Servizi di altri</h2>
   <p>Il link al sito dell'autore si apre nel browser solo se lo selezioni. Il Microsoft Store può raccogliere dati su installazioni ed errori secondo la <a href="https://privacy.microsoft.com/privacystatement">propria informativa</a>.</p>
   <h2>Questo sito</h2>
-  <p>Il sito non usa cookie né strumenti di analisi e non carica risorse da terzi. Chi lo ospita può registrare dati tecnici come l'indirizzo IP per erogare e proteggere il servizio. Se scegli una lingua dal menu, la scelta resta salvata solo nel tuo browser. I valori che scrivi nella tabella dimostrativa restano nel tuo browser.</p>
+  <p>Il sito conta le visite con Matomo, installato su un server in Microsoft Azure. Matomo riceve l'indirizzo IP, la pagina visitata, quella di provenienza, i link selezionati e dati tecnici su browser e dispositivo. Servono a sapere quante persone visitano il sito e cosa scaricano. Matomo è impostato per non usare cookie.</p>
+  <p>Chi ospita il sito può registrare dati tecnici come l'indirizzo IP per erogare e proteggere il servizio. Se scegli una lingua dal menu, la scelta resta salvata solo nel tuo browser. I valori che scrivi nella tabella dimostrativa restano nel tuo browser.</p>
   <h2>Contatti</h2>
   <p>Massimo Camplone, tramite <a href="https://tangram.page">tangram.page</a>.</p>
   <p>Ultimo aggiornamento: 22 dicembre 2026</p>

@@ -16,3 +16,5 @@ A ogni versione nuova aggiornare in `index.html` e `en/index.html`: il link dell
 I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.
 
 Font: Schibsted Grotesk, licenza SIL OFL (`fonts/OFL.txt`).
+
+Statistiche: Matomo (sito 3) in tutte le pagine, senza cookie. Se cambia la configurazione, aggiornare `privacy.html` e `en/privacy.html`.
