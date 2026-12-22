@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/">
 <link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/">
 <script src="lang.js"></script>
+<script src="platform.js"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,6 +29,7 @@
     <img src="img/icon.png" alt="" width="36" height="36">
     <span>Parquet Edit</span>
     <nav aria-label="Principale">
+      <a href="#novita">Novità</a>
       <a href="#per-chi">A chi serve</a>
       <a href="#funzioni">Funzioni</a>
       <a href="https://github.com/maxalone/Parquet-Edit">GitHub</a>
@@ -37,13 +39,24 @@
   <div class="pitch">
     <h1><span>Apri il Parquet.</span> <span>Cambia una cella.</span> <span>Salva.</span></h1>
     <p>Parquet Edit è un editor per Windows e Linux che apre i file Parquet come un foglio di calcolo e ne conserva tipi, schema e metadati.</p>
-    <div class="actions">
-      <!-- Quando l'app è approvata, sostituire lo span con:
-      <a class="button" href="https://apps.microsoft.com/detail/9N03N290FCQT">Scarica dal Microsoft Store</a> -->
-      <span class="soon">In arrivo sul Microsoft Store</span>
-      <a href="https://github.com/maxalone/Parquet-Edit/releases/latest">Scarica per Linux (AppImage)</a>
-      <a href="https://github.com/maxalone/Parquet-Edit">Guarda il codice su GitHub</a>
+    <div class="get" id="scarica">
+      <div class="win">
+        <a class="button" href="https://apps.microsoft.com/detail/9N03N290FCQT">Scarica per Windows</a>
+        <p>Dal Microsoft Store, che lo aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
+      </div>
+      <div class="lin">
+        <a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.3.0/ParquetEdit-1.3.0-x86_64.AppImage">Scarica per Linux</a>
+        <p>AppImage da 91 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
+        <details>
+          <summary>Come avviarlo su Linux</summary>
+          <p>Apri il terminale nella cartella del file scaricato:</p>
+          <pre><code>chmod +x ParquetEdit-1.3.0-x86_64.AppImage
+./ParquetEdit-1.3.0-x86_64.AppImage</code></pre>
+          <p>Poi, da «Aiuto», scegli «Mostra nel menu delle applicazioni»: i file .parquet si apriranno con un doppio clic.</p>
+        </details>
+      </div>
     </div>
+    <p class="release"><a href="#novita">Novità della versione 1.3.0</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
     <div class="app-top">
@@ -57,6 +70,44 @@
 </header>
 
 <main>
+  <section id="novita" class="news">
+    <h2>Novità della versione 1.3.0</h2>
+    <p class="lead">Protegge meglio i tuoi dati, legge i dataset per l'AI e arriva su Linux. Chi usa Windows riceve l'aggiornamento dal Microsoft Store, dopo la verifica di Microsoft.</p>
+    <figure>
+      <img src="img/dataset.png" width="1366" height="768" loading="lazy" alt="Parquet Edit con un dataset di conversazioni: a destra il pannello di lettura mostra i messaggi di sistema, utente e assistente">
+      <figcaption>Il pannello di lettura mostra per intero la conversazione della riga scelta. La chiave segna la colonna senza duplicati.</figcaption>
+    </figure>
+    <div class="groups">
+      <div>
+        <h3>Protezione dei dati</h3>
+        <ul>
+          <li><strong>Modifiche esterne</strong> Se un altro programma ha cambiato il file, l'editor avvisa prima di sovrascriverlo.</li>
+          <li><strong>Tabelle Delta, Iceberg e Hudi</strong> I loro file si aprono in sola lettura, per non danneggiare la tabella.</li>
+          <li><strong>Copia .bak</strong> Conserva il file com'era all'apertura, anche dopo più salvataggi.</li>
+          <li><strong>Recupero</strong> Dopo un'interruzione propone le modifiche non salvate.</li>
+          <li><strong>Colonna chiave</strong> Se la attivi, rifiuta duplicati e valori mancanti.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Dataset per l'AI</h3>
+        <ul>
+          <li><strong>JSONL</strong> Si importa e si esporta, senza reinterpretare i testi.</li>
+          <li><strong>Pannello di lettura</strong> Testi lunghi per intero e conversazioni divise per messaggio.</li>
+          <li><strong>Embedding</strong> Un vettore occupa una riga: «vettore · 1.536 valori».</li>
+          <li><strong>Controllo del dataset</strong> Trova righe duplicate e celle vuote, e misura la lunghezza dei testi.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Linux e lingue</h3>
+        <ul>
+          <li><strong>Linux</strong> Un solo file da scaricare, su X11 e Wayland.</li>
+          <li><strong>Italiano e inglese</strong> L'interfaccia segue la lingua del sistema.</li>
+          <li><strong>Date e numeri</strong> In inglese una data ambigua viene rifiutata, non indovinata.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="per-chi">
     <h2>A chi è utile</h2>
     <dl class="facts">
