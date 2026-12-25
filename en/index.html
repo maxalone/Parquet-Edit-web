@@ -66,18 +66,18 @@
         <p>From the Microsoft Store, which keeps it up to date. Windows 10 version 2004 or later.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.3.0/ParquetEdit-1.3.0-x86_64.AppImage">Download for Linux</a></div>
-        <p>91 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.4.0/ParquetEdit-1.4.0-x86_64.AppImage">Download for Linux</a></div>
+        <p>100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
         <details>
           <summary>How to start it on Linux</summary>
           <p>Open a terminal in the folder with the downloaded file:</p>
-          <pre><code>chmod +x ParquetEdit-1.3.0-x86_64.AppImage
-./ParquetEdit-1.3.0-x86_64.AppImage</code></pre>
+          <pre><code>chmod +x ParquetEdit-1.4.0-x86_64.AppImage
+./ParquetEdit-1.4.0-x86_64.AppImage</code></pre>
           <p>Then, in the Help menu, choose “Show in the applications menu”: .parquet files will open with a double click.</p>
         </details>
       </div>
     </div>
-    <p class="release"><a href="#whats-new">What’s new in version 1.3.0</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
+    <p class="release"><a href="#whats-new">What’s new in version 1.4.0</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Demo: editable table">
     <div class="app-top">
@@ -92,38 +92,35 @@
 
 <main>
   <section id="whats-new" class="news">
-    <h2>What’s new in version 1.3.0</h2>
-    <p class="lead">It protects your data better, reads AI datasets and comes to Linux. On Windows the update comes from the Microsoft Store.</p>
+    <h2>What’s new in version 1.4.0</h2>
+    <p class="lead">It checks conversations and embeddings before training, and now speaks Spanish and Russian too.</p>
     <figure>
-      <img src="../img/dataset-en.png" width="1366" height="768" loading="lazy" alt="Parquet Edit with a dataset of conversations: the reading pane on the right shows the system, user and assistant messages">
-      <figcaption>The reading pane shows the whole conversation in the selected row. The key marks the column that cannot have duplicates.</figcaption>
+      <img src="../img/controllo-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with the list of issues in a dataset at the bottom; on the right the selected conversation, with an email address highlighted">
+      <figcaption>Click an issue to open the conversation where it needs fixing.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Data protection</h3>
+        <h3>Conversations</h3>
         <ul>
-          <li><strong>External changes</strong> If another program changed the file, the editor warns you before overwriting it.</li>
-          <li><strong>Delta, Iceberg and Hudi tables</strong> Their files open read-only, so the table is not damaged.</li>
-          <li><strong>.bak copy</strong> Keeps the file as it was when you opened it, even after several saves.</li>
-          <li><strong>Recovery</strong> After a crash it offers your unsaved changes.</li>
-          <li><strong>Key column</strong> If you turn it on, it rejects duplicates and missing values.</li>
+          <li><strong>Structure</strong> Roles out of order, empty messages, missing final replies, incomplete tool calls.</li>
+          <li><strong>Keys and personal data</strong> Flags the ones it recognizes by their shape: it can be wrong or miss some.</li>
+          <li><strong>Test set comparison</strong> Finds conversations that are also in another file.</li>
+          <li><strong>Fixing</strong> Edit one message at a time, with undo.</li>
         </ul>
       </div>
       <div>
-        <h3>AI datasets</h3>
+        <h3>Embeddings</h3>
         <ul>
-          <li><strong>JSONL</strong> Import and export it, with text left as it is.</li>
-          <li><strong>Reading pane</strong> Long texts in full, and conversations split by message.</li>
-          <li><strong>Embeddings</strong> A vector takes one line: “vector · 1,536 values”.</li>
-          <li><strong>Dataset check</strong> Finds duplicate rows and empty cells, and measures text length.</li>
+          <li><strong>Abnormal vectors</strong> Zero norm, NULL, NaN or infinite values.</li>
+          <li><strong>Dimensions</strong> Flags vectors whose length differs from the others.</li>
         </ul>
       </div>
       <div>
-        <h3>Linux and languages</h3>
+        <h3>Languages and updates</h3>
         <ul>
-          <li><strong>Linux</strong> A single file to download, on X11 and Wayland.</li>
-          <li><strong>Italian and English</strong> The interface follows the system language.</li>
-          <li><strong>Dates and numbers</strong> In English an ambiguous date is rejected, not guessed.</li>
+          <li><strong>Spanish and Russian</strong> They join Italian and English. The interface follows the system language.</li>
+          <li><strong>Russian CSV files</strong> Detects the Windows-1251 encoding used by Excel in Russian.</li>
+          <li><strong>Check for updates</strong> The Help menu opens the page to update from.</li>
         </ul>
       </div>
     </div>
@@ -158,15 +155,19 @@
     <h2>What you expect, on real data</h2>
     <dl class="facts">
       <div><dt>Edits like Excel</dt><dd>Type in the cell, copy and paste from Excel, insert and duplicate rows. Undo works even after saving.</dd></div>
-      <div><dt>Checks every value</dt><dd>Text cannot get into a number column. An ambiguous date such as 03/04/2026 is never guessed: the editor asks you to make it clear.</dd></div>
+      <div><dt>Checks every value</dt><dd>Text cannot get into a number column. An ambiguous date such as 03/04/2026 is never guessed: the editor asks you to make it clear. An optional key column rejects duplicates and missing values.</dd></div>
       <div><dt>Imports CSV</dt><dd>Detects encoding, separator, number and date formats. ZIP codes keep their leading zeros.</dd></div>
-      <div><dt>Made for datasets</dt><dd>Imports and exports JSONL, shows prompts and conversations in full, summarizes embeddings and finds duplicate rows.</dd></div>
+      <div><dt>Made for datasets</dt><dd>Imports and exports JSONL, shows prompts and conversations in full, summarizes embeddings, and finds duplicate rows, incomplete conversations and abnormal vectors.</dd></div>
       <div><dt>Opens nested structures</dt><dd>Structs, lists and maps can be read and edited as JSON.</dd></div>
       <div><dt>Saves without risking the file</dt><dd>Writes a temporary copy first, checks it, and only then replaces the original, which is kept as .bak. Warns you if another program changed the file, and recovers your changes after a crash.</dd></div>
     </dl>
     <figure>
       <img src="../img/parquet-edit-en.png" width="1180" height="640" loading="lazy" alt="Parquet Edit with 250,000 orders filtered by city, a changed cell in yellow and a new row in green">
       <figcaption>250,000 rows, filtered and sorted. Changed cells are yellow, the new row is green.</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/dataset-en.png" width="1366" height="768" loading="lazy" alt="Parquet Edit with a dataset of conversations: the reading pane on the right shows the system, user and assistant messages">
+      <figcaption>The reading pane shows the whole conversation in the selected row. The key marks the column that cannot have duplicates.</figcaption>
     </figure>
   </section>
 

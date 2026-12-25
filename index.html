@@ -66,18 +66,18 @@
         <p>Dal Microsoft Store, che lo aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.3.0/ParquetEdit-1.3.0-x86_64.AppImage">Scarica per Linux</a></div>
-        <p>AppImage da 91 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.4.0/ParquetEdit-1.4.0-x86_64.AppImage">Scarica per Linux</a></div>
+        <p>AppImage da 100 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
         <details>
           <summary>Come avviarlo su Linux</summary>
           <p>Apri il terminale nella cartella del file scaricato:</p>
-          <pre><code>chmod +x ParquetEdit-1.3.0-x86_64.AppImage
-./ParquetEdit-1.3.0-x86_64.AppImage</code></pre>
+          <pre><code>chmod +x ParquetEdit-1.4.0-x86_64.AppImage
+./ParquetEdit-1.4.0-x86_64.AppImage</code></pre>
           <p>Poi, da «Aiuto», scegli «Mostra nel menu delle applicazioni»: i file .parquet si apriranno con un doppio clic.</p>
         </details>
       </div>
     </div>
-    <p class="release"><a href="#novita">Novità della versione 1.3.0</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
+    <p class="release"><a href="#novita">Novità della versione 1.4.0</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
     <div class="app-top">
@@ -92,38 +92,35 @@
 
 <main>
   <section id="novita" class="news">
-    <h2>Novità della versione 1.3.0</h2>
-    <p class="lead">Protegge meglio i tuoi dati, legge i dataset per l'AI e arriva su Linux. Chi usa Windows riceve l'aggiornamento dal Microsoft Store.</p>
+    <h2>Novità della versione 1.4.0</h2>
+    <p class="lead">Controlla conversazioni ed embedding prima dell'addestramento e parla anche spagnolo e russo.</p>
     <figure>
-      <img src="img/dataset.png" width="1366" height="768" loading="lazy" alt="Parquet Edit con un dataset di conversazioni: a destra il pannello di lettura mostra i messaggi di sistema, utente e assistente">
-      <figcaption>Il pannello di lettura mostra per intero la conversazione della riga scelta. La chiave segna la colonna senza duplicati.</figcaption>
+      <img src="img/controllo.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con l'elenco dei problemi di un dataset in basso; a destra la conversazione scelta, con un indirizzo email evidenziato">
+      <figcaption>Un clic su un problema apre la conversazione nel punto da correggere.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Protezione dei dati</h3>
+        <h3>Conversazioni</h3>
         <ul>
-          <li><strong>Modifiche esterne</strong> Se un altro programma ha cambiato il file, l'editor avvisa prima di sovrascriverlo.</li>
-          <li><strong>Tabelle Delta, Iceberg e Hudi</strong> I loro file si aprono in sola lettura, per non danneggiare la tabella.</li>
-          <li><strong>Copia .bak</strong> Conserva il file com'era all'apertura, anche dopo più salvataggi.</li>
-          <li><strong>Recupero</strong> Dopo un'interruzione propone le modifiche non salvate.</li>
-          <li><strong>Colonna chiave</strong> Se la attivi, rifiuta duplicati e valori mancanti.</li>
+          <li><strong>Struttura</strong> Ruoli fuori ordine, messaggi vuoti, risposte finali mancanti, chiamate a strumenti incomplete.</li>
+          <li><strong>Chiavi e dati personali</strong> Segnala quelli che riconosce dalla forma: può sbagliare o non trovarne alcuni.</li>
+          <li><strong>Confronto con il test</strong> Trova le conversazioni presenti anche in un altro file.</li>
+          <li><strong>Correzione</strong> Modifichi un messaggio alla volta e puoi annullare.</li>
         </ul>
       </div>
       <div>
-        <h3>Dataset per l'AI</h3>
+        <h3>Embedding</h3>
         <ul>
-          <li><strong>JSONL</strong> Si importa e si esporta, senza reinterpretare i testi.</li>
-          <li><strong>Pannello di lettura</strong> Testi lunghi per intero e conversazioni divise per messaggio.</li>
-          <li><strong>Embedding</strong> Un vettore occupa una riga: «vettore · 1.536 valori».</li>
-          <li><strong>Controllo del dataset</strong> Trova righe duplicate e celle vuote, e misura la lunghezza dei testi.</li>
+          <li><strong>Vettori anomali</strong> Norma zero, valori NULL, NaN o infiniti.</li>
+          <li><strong>Dimensioni</strong> Segnala i vettori di lunghezza diversa dagli altri.</li>
         </ul>
       </div>
       <div>
-        <h3>Linux e lingue</h3>
+        <h3>Lingue e aggiornamenti</h3>
         <ul>
-          <li><strong>Linux</strong> Un solo file da scaricare, su X11 e Wayland.</li>
-          <li><strong>Italiano e inglese</strong> L'interfaccia segue la lingua del sistema.</li>
-          <li><strong>Date e numeri</strong> In inglese una data ambigua viene rifiutata, non indovinata.</li>
+          <li><strong>Spagnolo e russo</strong> Si aggiungono a italiano e inglese. L'interfaccia segue la lingua del sistema.</li>
+          <li><strong>CSV russi</strong> Riconosce la codifica Windows-1251, usata da Excel in russo.</li>
+          <li><strong>Verifica aggiornamenti</strong> Dal menu Aiuto apri la pagina da cui aggiornare.</li>
         </ul>
       </div>
     </div>
@@ -158,15 +155,19 @@
     <h2>Quello che ti aspetti, sui dati veri</h2>
     <dl class="facts">
       <div><dt>Modifica come in Excel</dt><dd>Scrivi nella cella, copia e incolla da Excel, inserisci e duplica righe. Annulla funziona anche dopo il salvataggio.</dd></div>
-      <div><dt>Controlla ogni valore</dt><dd>Un testo in una colonna numerica non entra. Date come 31/12/2026 e numeri come 3,14 sì, convertiti nel tipo giusto.</dd></div>
+      <div><dt>Controlla ogni valore</dt><dd>Un testo in una colonna numerica non entra. Date come 31/12/2026 e numeri come 3,14 sì, convertiti nel tipo giusto. Una colonna chiave facoltativa rifiuta duplicati e valori mancanti.</dd></div>
       <div><dt>Importa i CSV</dt><dd>Riconosce codifica, separatore e virgola decimale. I CAP tengono lo zero iniziale e la provincia NA resta Napoli.</dd></div>
-      <div><dt>Pensato per i dataset</dt><dd>Importa ed esporta JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova le righe duplicate.</dd></div>
+      <div><dt>Pensato per i dataset</dt><dd>Importa ed esporta JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova righe duplicate, conversazioni incomplete e vettori anomali.</dd></div>
       <div><dt>Apre le strutture annidate</dt><dd>Struct, liste e mappe si leggono e si modificano come JSON.</dd></div>
       <div><dt>Salva senza rischiare il file</dt><dd>Scrive prima una copia temporanea, la verifica e solo dopo sostituisce l'originale, che resta come .bak. Avvisa se un altro programma ha cambiato il file e recupera le modifiche dopo un'interruzione.</dd></div>
     </dl>
     <figure>
       <img src="img/parquet-edit.png" width="1180" height="640" loading="lazy" alt="Parquet Edit con 250.000 ordini filtrati per città, due celle modificate in giallo e una riga nuova in verde">
       <figcaption>250.000 righe filtrate e ordinate. In giallo le celle modificate, in verde la riga nuova.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/dataset.png" width="1366" height="768" loading="lazy" alt="Parquet Edit con un dataset di conversazioni: a destra il pannello di lettura mostra i messaggi di sistema, utente e assistente">
+      <figcaption>Il pannello di lettura mostra per intero la conversazione della riga scelta. La chiave segna la colonna senza duplicati.</figcaption>
     </figure>
   </section>
 
