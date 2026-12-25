@@ -66,18 +66,18 @@
         <p>Dal Microsoft Store, che lo aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.4.1/ParquetEdit-1.4.1-x86_64.AppImage">Scarica per Linux</a></div>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.5.0/ParquetEdit-1.5.0-x86_64.AppImage">Scarica per Linux</a></div>
         <p>AppImage da 100 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
         <details>
           <summary>Come avviarlo su Linux</summary>
           <p>Apri il terminale nella cartella del file scaricato:</p>
-          <pre><code>chmod +x ParquetEdit-1.4.1-x86_64.AppImage
-./ParquetEdit-1.4.1-x86_64.AppImage</code></pre>
-          <p>Poi, da «Aiuto», scegli «Mostra nel menu delle applicazioni»: i file .parquet si apriranno con un doppio clic.</p>
+          <pre><code>chmod +x ParquetEdit-1.5.0-x86_64.AppImage
+./ParquetEdit-1.5.0-x86_64.AppImage</code></pre>
+          <p>Poi, nella scheda «Aiuto», scegli «Menu delle applicazioni»: i file .parquet si apriranno con un doppio clic.</p>
         </details>
       </div>
     </div>
-    <p class="release"><a href="#novita">Novità della versione 1.4</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
+    <p class="release"><a href="#novita">Novità della versione 1.5</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
     <div class="app-top">
@@ -92,35 +92,34 @@
 
 <main>
   <section id="novita" class="news">
-    <h2>Novità della versione 1.4</h2>
-    <p class="lead">Controlla conversazioni ed embedding prima dell'addestramento e parla anche spagnolo e russo.</p>
+    <h2>Novità della versione 1.5</h2>
+    <p class="lead">Ogni funzione ha il suo pulsante, e ogni problema trovato ha una spiegazione e un modo per correggerlo.</p>
     <figure>
-      <img src="img/controllo.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con l'elenco dei problemi di un dataset in basso; a destra la conversazione scelta, con un indirizzo email evidenziato">
-      <figcaption>Un clic su un problema apre la conversazione nel punto da correggere.</figcaption>
+      <img src="img/controllo.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con l'elenco dei problemi di un dataset in basso e la spiegazione di quello scelto; a destra la conversazione, con un indirizzo email evidenziato">
+      <figcaption>Un clic su un problema apre la conversazione nel punto da correggere. Il riquadro giallo spiega perché è un problema e come si corregge.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Conversazioni</h3>
+        <h3>Un solo menu</h3>
         <ul>
-          <li><strong>Struttura</strong> Ruoli fuori ordine, messaggi vuoti, risposte finali mancanti, chiamate a strumenti incomplete.</li>
-          <li><strong>Chiavi e dati personali</strong> Segnala quelli che riconosce dalla forma: può sbagliare o non trovarne alcuni.</li>
-          <li><strong>Confronto con il test</strong> Trova le conversazioni presenti anche in un altro file.</li>
-          <li><strong>Correzione</strong> Modifichi un messaggio alla volta e puoi annullare.</li>
+          <li><strong>Schede e pulsanti</strong> File, Modifica, Righe, Colonne, Controlli, Vista e Aiuto: ogni scheda mostra i suoi pulsanti, con icona e nome.</li>
+          <li><strong>Sempre a portata</strong> Apri, Salva, Annulla e Ripeti restano visibili in ogni scheda.</li>
+          <li><strong>Pulsanti spenti</strong> Il suggerimento dice perché una funzione non è disponibile.</li>
         </ul>
       </div>
       <div>
-        <h3>Embedding</h3>
+        <h3>Problemi spiegati</h3>
         <ul>
-          <li><strong>Vettori anomali</strong> Norma zero, valori NULL, NaN o infiniti.</li>
-          <li><strong>Dimensioni</strong> Segnala i vettori di lunghezza diversa dagli altri.</li>
+          <li><strong>Perché e come</strong> Per ogni problema leggi perché lo è e come si corregge, con «Correggi» accanto.</li>
+          <li><strong>Correzione proposta</strong> Quando la soluzione è una sola, l'app la prepara. Vale solo dopo OK, e puoi annullare.</li>
+          <li><strong>Guida ai problemi</strong> Nella scheda Aiuto, con un esempio per ciascuno.</li>
         </ul>
       </div>
       <div>
-        <h3>Lingue e aggiornamenti</h3>
+        <h3>Controlli più facili da trovare</h3>
         <ul>
-          <li><strong>Spagnolo e russo</strong> Si aggiungono a italiano e inglese. L'interfaccia segue la lingua del sistema.</li>
-          <li><strong>CSV russi</strong> Riconosce la codifica Windows-1251, usata da Excel in russo.</li>
-          <li><strong>Verifica aggiornamenti</strong> Dal menu Aiuto apri la pagina da cui aggiornare.</li>
+          <li><strong>Avviso all'apertura</strong> Se il file contiene conversazioni o embedding, l'app propone di controllarli. Puoi disattivarlo.</li>
+          <li><strong>Cerca doppioni in un altro file</strong> Trova le conversazioni presenti sia nel file aperto sia in un altro, per esempio addestramento e test.</li>
         </ul>
       </div>
     </div>
@@ -157,7 +156,7 @@
       <div><dt>Modifica come in Excel</dt><dd>Scrivi nella cella, copia e incolla da Excel, inserisci e duplica righe. Annulla funziona anche dopo il salvataggio.</dd></div>
       <div><dt>Controlla ogni valore</dt><dd>Un testo in una colonna numerica non entra. Date come 31/12/2026 e numeri come 3,14 sì, convertiti nel tipo giusto. Una colonna chiave facoltativa rifiuta duplicati e valori mancanti.</dd></div>
       <div><dt>Importa i CSV</dt><dd>Riconosce codifica, separatore e virgola decimale. I CAP tengono lo zero iniziale e la provincia NA resta Napoli.</dd></div>
-      <div><dt>Pensato per i dataset</dt><dd>Importa ed esporta JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova righe duplicate, conversazioni incomplete e vettori anomali.</dd></div>
+      <div><dt>Pensato per i dataset</dt><dd>Importa ed esporta JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova righe duplicate, conversazioni incomplete, possibili chiavi e dati personali, vettori anomali.</dd></div>
       <div><dt>Apre le strutture annidate</dt><dd>Struct, liste e mappe si leggono e si modificano come JSON.</dd></div>
       <div><dt>Salva senza rischiare il file</dt><dd>Scrive prima una copia temporanea, la verifica e solo dopo sostituisce l'originale, che resta come .bak. Avvisa se un altro programma ha cambiato il file e recupera le modifiche dopo un'interruzione.</dd></div>
     </dl>
@@ -166,7 +165,7 @@
       <figcaption>250.000 righe filtrate e ordinate. In giallo le celle modificate, in verde la riga nuova.</figcaption>
     </figure>
     <figure>
-      <img src="img/dataset.png" width="1366" height="768" loading="lazy" alt="Parquet Edit con un dataset di conversazioni: a destra il pannello di lettura mostra i messaggi di sistema, utente e assistente">
+      <img src="img/dataset.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con un dataset di conversazioni: a destra il pannello di lettura mostra i messaggi di sistema, utente e assistente">
       <figcaption>Il pannello di lettura mostra per intero la conversazione della riga scelta. La chiave segna la colonna senza duplicati.</figcaption>
     </figure>
   </section>

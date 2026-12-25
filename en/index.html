@@ -66,18 +66,18 @@
         <p>From the Microsoft Store, which keeps it up to date. Windows 10 version 2004 or later.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.4.1/ParquetEdit-1.4.1-x86_64.AppImage">Download for Linux</a></div>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.5.0/ParquetEdit-1.5.0-x86_64.AppImage">Download for Linux</a></div>
         <p>100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
         <details>
           <summary>How to start it on Linux</summary>
           <p>Open a terminal in the folder with the downloaded file:</p>
-          <pre><code>chmod +x ParquetEdit-1.4.1-x86_64.AppImage
-./ParquetEdit-1.4.1-x86_64.AppImage</code></pre>
-          <p>Then, in the Help menu, choose “Show in the applications menu”: .parquet files will open with a double click.</p>
+          <pre><code>chmod +x ParquetEdit-1.5.0-x86_64.AppImage
+./ParquetEdit-1.5.0-x86_64.AppImage</code></pre>
+          <p>Then, in the Help tab, choose “Applications menu”: .parquet files will open with a double click.</p>
         </details>
       </div>
     </div>
-    <p class="release"><a href="#whats-new">What’s new in version 1.4</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
+    <p class="release"><a href="#whats-new">What’s new in version 1.5</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Demo: editable table">
     <div class="app-top">
@@ -92,35 +92,34 @@
 
 <main>
   <section id="whats-new" class="news">
-    <h2>What’s new in version 1.4</h2>
-    <p class="lead">It checks conversations and embeddings before training, and now speaks Spanish and Russian too.</p>
+    <h2>What’s new in version 1.5</h2>
+    <p class="lead">Every function has its own button, and every issue found comes with an explanation and a way to fix it.</p>
     <figure>
-      <img src="../img/controllo-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with the list of issues in a dataset at the bottom; on the right the selected conversation, with an email address highlighted">
-      <figcaption>Click an issue to open the conversation where it needs fixing.</figcaption>
+      <img src="../img/controllo-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with the list of issues in a dataset at the bottom and the explanation of the selected one; on the right the conversation, with an email address highlighted">
+      <figcaption>Click an issue to open the conversation where it needs fixing. The yellow box explains why it is a problem and how to fix it.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Conversations</h3>
+        <h3>One menu</h3>
         <ul>
-          <li><strong>Structure</strong> Roles out of order, empty messages, missing final replies, incomplete tool calls.</li>
-          <li><strong>Keys and personal data</strong> Flags the ones it recognizes by their shape: it can be wrong or miss some.</li>
-          <li><strong>Test set comparison</strong> Finds conversations that are also in another file.</li>
-          <li><strong>Fixing</strong> Edit one message at a time, with undo.</li>
+          <li><strong>Tabs and buttons</strong> File, Edit, Rows, Columns, Checks, View and Help: each tab shows its buttons, with an icon and a name.</li>
+          <li><strong>Always at hand</strong> Open, Save, Undo and Redo stay visible in every tab.</li>
+          <li><strong>Buttons that are off</strong> The tooltip says why a function is not available.</li>
         </ul>
       </div>
       <div>
-        <h3>Embeddings</h3>
+        <h3>Issues explained</h3>
         <ul>
-          <li><strong>Abnormal vectors</strong> Zero norm, NULL, NaN or infinite values.</li>
-          <li><strong>Dimensions</strong> Flags vectors whose length differs from the others.</li>
+          <li><strong>Why and how</strong> For each issue you read why it is a problem and how to fix it, with the Fix button next to it.</li>
+          <li><strong>Proposed correction</strong> When there is only one solution, the app prepares it. It applies only after OK, and you can undo it.</li>
+          <li><strong>Issue guide</strong> In the Help tab, with an example for each.</li>
         </ul>
       </div>
       <div>
-        <h3>Languages and updates</h3>
+        <h3>Checks that are easier to find</h3>
         <ul>
-          <li><strong>Spanish and Russian</strong> They join Italian and English. The interface follows the system language.</li>
-          <li><strong>Russian CSV files</strong> Detects the Windows-1251 encoding used by Excel in Russian.</li>
-          <li><strong>Check for updates</strong> The Help menu opens the page to update from.</li>
+          <li><strong>Notice on opening</strong> If the file contains conversations or embeddings, the app offers to check them. You can turn it off.</li>
+          <li><strong>Find duplicates in another file</strong> Finds conversations that are both in the open file and in another one, such as training and test sets.</li>
         </ul>
       </div>
     </div>
@@ -157,16 +156,16 @@
       <div><dt>Edits like Excel</dt><dd>Type in the cell, copy and paste from Excel, insert and duplicate rows. Undo works even after saving.</dd></div>
       <div><dt>Checks every value</dt><dd>Text cannot get into a number column. An ambiguous date such as 03/04/2026 is never guessed: the editor asks you to make it clear. An optional key column rejects duplicates and missing values.</dd></div>
       <div><dt>Imports CSV</dt><dd>Detects encoding, separator, number and date formats. ZIP codes keep their leading zeros.</dd></div>
-      <div><dt>Made for datasets</dt><dd>Imports and exports JSONL, shows prompts and conversations in full, summarizes embeddings, and finds duplicate rows, incomplete conversations and abnormal vectors.</dd></div>
+      <div><dt>Made for datasets</dt><dd>Imports and exports JSONL, shows prompts and conversations in full, summarizes embeddings, and finds duplicate rows, incomplete conversations, possible keys and personal data, and abnormal vectors.</dd></div>
       <div><dt>Opens nested structures</dt><dd>Structs, lists and maps can be read and edited as JSON.</dd></div>
       <div><dt>Saves without risking the file</dt><dd>Writes a temporary copy first, checks it, and only then replaces the original, which is kept as .bak. Warns you if another program changed the file, and recovers your changes after a crash.</dd></div>
     </dl>
     <figure>
-      <img src="../img/parquet-edit-en.png" width="1180" height="640" loading="lazy" alt="Parquet Edit with 250,000 orders filtered by city, a changed cell in yellow and a new row in green">
+      <img src="../img/parquet-edit-en.png" width="1180" height="640" loading="lazy" alt="Parquet Edit with 250,000 orders filtered by city, two changed cells in yellow and a new row in green">
       <figcaption>250,000 rows, filtered and sorted. Changed cells are yellow, the new row is green.</figcaption>
     </figure>
     <figure>
-      <img src="../img/dataset-en.png" width="1366" height="768" loading="lazy" alt="Parquet Edit with a dataset of conversations: the reading pane on the right shows the system, user and assistant messages">
+      <img src="../img/dataset-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with a dataset of conversations: the reading pane on the right shows the system, user and assistant messages">
       <figcaption>The reading pane shows the whole conversation in the selected row. The key marks the column that cannot have duplicates.</figcaption>
     </figure>
   </section>
