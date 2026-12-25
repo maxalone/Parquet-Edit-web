@@ -4,14 +4,15 @@ Sito statico di [Parquet Edit](https://github.com/maxalone/Parquet-Edit), pubbli
 
 Le pagine italiane sono nella radice, quelle inglesi in `en/`. `lang.js` apre alla prima visita la lingua del browser; il link in alto la cambia e la scelta viene ricordata. Ogni modifica ai testi va fatta in entrambe le lingue.
 
-## Pubblicazione della 1.3.0
+## A ogni versione nuova
 
-Il sito contiene già i link definitivi. Prima di pubblicarlo devono esistere:
+Prima di pubblicare il sito devono esistere la versione nel Microsoft Store (https://apps.microsoft.com/detail/9N03N290FCQT) e la release su GitHub con l'AppImage. Poi aggiornare, in italiano e in inglese:
 
-1. la pagina del Microsoft Store (app approvata): https://apps.microsoft.com/detail/9N03N290FCQT
-2. la release `v1.3.0` su GitHub con il file `ParquetEdit-1.3.0-x86_64.AppImage`.
+1. `index.html`: link dell'AppImage, comandi, dimensione del file e sezione delle novità;
+2. `changelog.html`: la versione nuova in cima, con data, modifiche e link alla release;
+3. `privacy.html`, se cambia ciò che l'app o il sito fa con i dati.
 
-A ogni versione nuova aggiornare in `index.html` e `en/index.html`: il link dell'AppImage, i comandi, la dimensione del file e la sezione delle novità. `platform.js` evidenzia il pulsante del sistema di chi visita.
+`platform.js` evidenzia il pulsante del sistema di chi visita.
 
 I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.
 

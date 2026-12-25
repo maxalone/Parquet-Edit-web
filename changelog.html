@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog, Parquet Edit</title>
+<meta name="description" content="Le modifiche di ogni versione di Parquet Edit.">
+<link rel="canonical" href="https://parquetedit.tangram.page/changelog.html">
+<link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/changelog.html">
+<link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/changelog.html">
+<link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/changelog.html">
+<script src="lang.js"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2563eb">
+<!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://sg-matomo.azurewebsites.net/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '3']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+</head>
+<body>
+<header class="plain-bar"><div class="bar">
+  <img src="img/icon.png" alt="" width="36" height="36">
+  <a href="./">Parquet Edit</a>
+  <nav aria-label="Lingua"><a href="en/changelog.html" hreflang="en" lang="en" data-lang="en">English</a></nav>
+</div></header>
+<main class="text">
+  <h1>Changelog</h1>
+  <section id="v1.3.0">
+    <h2>1.3.0 <time datetime="2026-12-25">25 dicembre 2026</time></h2>
+    <h3>Protezione dei dati</h3>
+    <ul>
+      <li>Avviso prima di sovrascrivere un file cambiato da un altro programma.</li>
+      <li>I file di tabelle Delta, Iceberg e Hudi si aprono in sola lettura.</li>
+      <li>La copia .bak conserva il file com'era all'apertura, anche dopo più salvataggi.</li>
+      <li>Recupero delle modifiche non salvate dopo un'interruzione.</li>
+      <li>Colonna chiave facoltativa, senza duplicati né valori mancanti.</li>
+    </ul>
+    <h3>Dataset per l'AI</h3>
+    <ul>
+      <li>Importazione ed esportazione JSONL.</li>
+      <li>Pannello di lettura (F7) per testi lunghi e conversazioni.</li>
+      <li>Embedding riassunti in una riga.</li>
+      <li>Controllo del dataset (Ctrl+Maiusc+D): righe duplicate, celle vuote, lunghezza dei testi.</li>
+    </ul>
+    <h3>Linux e lingue</h3>
+    <ul>
+      <li>Prima versione per Linux, in un unico file AppImage.</li>
+      <li>Interfaccia in italiano e in inglese.</li>
+      <li>In inglese le date ambigue, come 03/04/2026, vengono rifiutate. L'ordine si sceglie dal menu Vista.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.3.0">Release su GitHub</a></p>
+  </section>
+  <section id="v1.2.0">
+    <h2>1.2.0 <time datetime="2026-12">dicembre 2026</time></h2>
+    <p>Prima versione pubblica, per Windows, dal Microsoft Store.</p>
+    <ul>
+      <li>Modifica delle celle con controllo del valore sul tipo della colonna.</li>
+      <li>Righe e colonne: inserisci, duplica, elimina, rinomina, sposta, cambia tipo.</li>
+      <li>Filtri, ordinamento, trova e sostituisci, annulla e ripeti.</li>
+      <li>Copia e incolla con Excel.</li>
+      <li>Importazione ed esportazione CSV.</li>
+      <li>Struct, liste e mappe modificabili come JSON.</li>
+      <li>Salvataggio atomico con copia .bak.</li>
+    </ul>
+  </section>
+</main>
+<footer><span>Creato da <a href="https://tangram.page">Massimo Camplone</a></span><a href="./">Parquet Edit</a><a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

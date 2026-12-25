@@ -126,13 +126,19 @@ figcaption { margin-top: .75rem; font-size: .95rem; color: var(--ink-soft); }
 footer { width: var(--page); margin: clamp(4rem, 9vw, 7rem) auto 0; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .95rem; }
 footer span { margin-right: auto; }
 
-/* pagina di testo (privacy) */
+/* pagine di testo (privacy, changelog) */
 .plain-bar { background: var(--blue); }
 .plain-bar .bar { width: var(--page); margin-inline: auto; }
 .text { width: min(42rem, 100% - 2.5rem); margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; }
 .text h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem); letter-spacing: -.03em; line-height: 1.05; }
 .text h2 { font-size: 1.25rem; letter-spacing: -.01em; margin-top: 2.25rem; }
 .text p { margin-top: .75rem; }
+.text section { width: auto; margin-top: 3rem; padding-top: 1.5rem; border-top: 3px solid var(--amber); }
+.text section h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: 0; font-size: 1.75rem; }
+.text time { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+.text h3 { margin: 1.5rem 0 0; font-size: 1.0625rem; }
+.text ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.text li { margin-top: .35rem; }
 
 @media (max-width: 44rem) {
   .facts div, .two, .get, .groups { grid-template-columns: 1fr; }
