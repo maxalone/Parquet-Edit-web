@@ -52,6 +52,10 @@ h1 span { display: block; }
 a.button:hover { background: #ffcd57; }
 .get { display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); gap: 1.5rem 3rem; margin-top: 2.25rem; }
 .get .button { border: 2px solid var(--amber); }
+/* badge del Microsoft Store (104px) e pulsanti: stessa altezza riservata, cosi' la pagina non salta quando il badge arriva */
+.get .pick { display: flex; align-items: center; min-height: 104px; }
+.get ms-store-badge { width: min(100%, 380px); }
+.get ms-store-badge::part(img) { width: 100%; height: auto; }
 .get p { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
 [data-os="windows"] .lin .button, [data-os="linux"] .win .button { background: transparent; color: #fff; }
 [data-os="windows"] .lin .button:hover, [data-os="linux"] .win .button:hover { background: rgb(255 190 40 / .18); }
@@ -141,6 +145,7 @@ footer span { margin-right: auto; }
 .text li { margin-top: .35rem; }
 
 @media (max-width: 44rem) {
+  .get .lin .pick { min-height: 0; }
   .facts div, .two, .get, .groups { grid-template-columns: 1fr; }
   .bar nav { gap: 1rem; }
   .bar nav a[href^="#"] { display: none; }

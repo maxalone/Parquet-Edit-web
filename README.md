@@ -12,7 +12,7 @@ Prima di pubblicare il sito devono esistere la versione nel Microsoft Store (htt
 2. `changelog.html`: la versione nuova in cima, con data, modifiche e link alla release;
 3. `privacy.html`, se cambia ciò che l'app o il sito fa con i dati.
 
-`platform.js` evidenzia il pulsante del sistema di chi visita.
+`platform.js` evidenzia il pulsante del sistema di chi visita. Il pulsante per Windows è il badge ufficiale di Microsoft, caricato da get.microsoft.com; se non si carica resta il link normale allo Store.
 
 I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.
 
