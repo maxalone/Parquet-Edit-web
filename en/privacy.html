@@ -47,13 +47,19 @@
   <p>No advertising, no telemetry, no tracking and no account.</p>
   <h2>Other services</h2>
   <p>The link to the author's website opens only if you select it. “Check for updates” also opens a page of the Microsoft Store or, on Linux, of GitHub only when you choose it: the app does not check for a new version by itself. The Microsoft Store may collect data about installations and errors under <a href="https://privacy.microsoft.com/privacystatement">its own policy</a>.</p>
+  <h2>VS Code extension</h2>
+  <p>The extension for VS Code and code-server collects no data, has no telemetry and does not connect to external services. It processes files on the computer where they are: with code-server, Open OnDemand or Remote-SSH, that is the server. The rows to check travel from the server to your screen over the VS Code connection.</p>
+  <p>The extension reads the file you open and the one you choose for comparison. On the first save after each opening, it creates a .bak copy next to the file. If another program has changed the file in the meantime and you choose to overwrite it, the extension keeps that version in an .external.bak copy. These copies stay until you delete them.</p>
+  <p>While there are unsaved changes, the extension keeps a recovery copy of the changed rows in the VS Code data folder, readable only by your user. It deletes the copy when you save or discard the changes. VS Code may also keep its own recovery copy, sometimes of the whole file. The language and the Python path stay in the VS Code settings, error messages in its log.</p>
+  <p>The extension uses PyArrow and NumPy. If you install them with the suggested command or with the Ansible role, they are normally downloaded from PyPI, which receives the computer's IP address and technical data under <a href="https://policies.python.org/pypi.org/Privacy-Notice/">its own policy</a>. This does not happen if you use packages already downloaded or a Python that already includes them. The Ansible role collects no data about users.</p>
+  <p>The extension is downloaded from GitHub. GitHub, VS Code and code-server have their own policies.</p>
   <h2>This website</h2>
   <p>The website counts visits with Matomo, installed on a server in Microsoft Azure. Matomo receives the IP address, the page visited, the referring page, the links selected and technical data about the browser and device. This shows how many people visit the website and what they download. Matomo is set not to use cookies.</p>
   <p>The Microsoft Store button on the home page is provided by Microsoft. When you open the page, your browser loads it from get.microsoft.com, which receives your IP address and technical data about the browser. If you select it, Microsoft also receives the name of this website. Microsoft handles this data under <a href="https://privacy.microsoft.com/privacystatement">its own policy</a>.</p>
   <p>The hosting provider may log technical data such as IP addresses to deliver and protect the service. If you choose a language from the menu, the choice is saved only in your browser. The values you type in the demo table stay in your browser.</p>
   <h2>Contact</h2>
   <p>Massimo Camplone, through <a href="https://tangram.page">tangram.page</a>.</p>
-  <p>Last updated: 25 December 2026</p>
+  <p>Last updated: 26 December 2026</p>
 </main>
 <footer><span>Created by <a href="https://tangram.page">Massimo Camplone</a></span><a href="./">Parquet Edit</a><a href="changelog.html">Changelog</a></footer>
 </body>
