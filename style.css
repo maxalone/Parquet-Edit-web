@@ -56,6 +56,7 @@ a.button:hover { background: #ffcd57; }
 .get .pick { display: flex; align-items: center; min-height: 104px; }
 .get ms-store-badge { width: min(100%, 380px); }
 .get ms-store-badge::part(img) { width: 100%; height: auto; }
+.get .code p + .pick { min-height: 0; margin-top: 1.25rem; }
 .get p { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
 [data-os="windows"] .lin .button, [data-os="linux"] .win .button { background: transparent; color: #fff; }
 [data-os="windows"] .lin .button:hover, [data-os="linux"] .win .button:hover { background: rgb(255 190 40 / .18); }
