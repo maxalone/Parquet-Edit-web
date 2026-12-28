@@ -38,6 +38,27 @@
 </div></header>
 <main class="text">
   <h1>Changelog</h1>
+  <section id="v1.5.1">
+    <h2>1.5.1 <time datetime="2026-12-28">28 December 2026</time></h2>
+    <h3>Conversation and embedding check</h3>
+    <ul>
+      <li>Far fewer false alarms, with the same checks as the VS Code extension.</li>
+      <li>The role/text format and more tool-call formats are recognized too.</li>
+      <li>A structural issue shared by more than half of the rows is listed once, with the number of rows.</li>
+      <li>For an empty conversation, “Fix” offers two messages to write.</li>
+    </ul>
+    <h3>JSONL</h3>
+    <ul>
+      <li>When you export an imported file again, only the fields you edited change. Before, the export could add null fields and write mixed-type conversations as text.</li>
+      <li>If the export replaces a file, a .bak copy is kept.</li>
+    </ul>
+    <h3>Linux</h3>
+    <ul>
+      <li>Correct icon in the applications menu.</li>
+      <li>“Applications menu” confirms the addition and asks before removing the entry.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.5.1">Release on GitHub</a></p>
+  </section>
   <section id="v1.5.0">
     <h2>1.5.0 <time datetime="2026-12-25">25 December 2026</time></h2>
     <h3>Menu</h3>
