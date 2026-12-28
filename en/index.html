@@ -66,13 +66,13 @@
         <p><strong>Version 1.5.1</strong> From the Microsoft Store, which keeps it up to date. Windows 10 version 2004 or later.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.5.1/ParquetEdit-1.5.1-x86_64.AppImage">Download for Linux</a></div>
-        <p><strong>Version 1.5.1</strong> 100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.6.0/ParquetEdit-1.6.0-x86_64.AppImage">Download for Linux</a></div>
+        <p><strong>Version 1.6.0</strong> 100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
         <details>
           <summary>How to start it on Linux</summary>
           <p>Open a terminal in the folder with the downloaded file:</p>
-          <pre><code>chmod +x ParquetEdit-1.5.1-x86_64.AppImage
-./ParquetEdit-1.5.1-x86_64.AppImage</code></pre>
+          <pre><code>chmod +x ParquetEdit-1.6.0-x86_64.AppImage
+./ParquetEdit-1.6.0-x86_64.AppImage</code></pre>
           <p>Then, in the Help tab, choose “Applications menu”: .parquet files will open with a double click.</p>
         </details>
       </div>
@@ -83,7 +83,7 @@
         <p><strong>Version 0.2.2</strong> The same extension for VS Code in the browser, including Open OnDemand. From Open VSX.</p>
       </div>
     </div>
-    <p class="release"><a href="#whats-new">What’s new in app 1.5.1</a> <a href="#whats-new-extension">What’s new in extension 0.2.2</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
+    <p class="release"><a href="#whats-new">What’s new in app 1.6.0</a> <a href="#whats-new-extension">What’s new in extension 0.2.2</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Demo: editable table">
     <div class="app-top">
@@ -98,33 +98,33 @@
 
 <main>
   <section id="whats-new" class="news">
-    <h2>What’s new in app 1.5.1</h2>
-    <p class="lead">The dataset check raises far fewer false alarms, and a JSONL file you export again changes only where you edited it.</p>
+    <h2>What’s new in app 1.6.0</h2>
+    <p class="lead">JSONL files now open, get fixed and save directly, without changing a comma outside your edits.</p>
     <figure>
       <img src="../img/controllo-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with the list of issues in a dataset at the bottom and the explanation of the selected one; on the right the conversation, with an email address highlighted">
       <figcaption>Click an issue to open the conversation where it needs fixing. The yellow box explains why it is a problem and how to fix it.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>More accurate checks</h3>
+        <h3>JSONL as a document</h3>
         <ul>
-          <li><strong>Fewer false alarms</strong> The conversation check uses the same rules as the VS Code extension.</li>
-          <li><strong>More formats</strong> It also recognizes role/text conversations and more tool-call formats.</li>
-          <li><strong>Common issues, listed once</strong> A structural issue found in more than half of the rows takes up a single entry, with the number of rows.</li>
+          <li><strong>Save to the same file</strong> Only the values you edit change; the rows, fields and formatting of the rest stay identical.</li>
+          <li><strong>Safety copy</strong> The first save leaves a .bak copy of the file as it was when opened.</li>
         </ul>
       </div>
       <div>
-        <h3>JSONL without surprises</h3>
+        <h3>Invalid lines</h3>
         <ul>
-          <li><strong>Only your edits change</strong> When you export an imported file again, the other rows and fields stay as they were.</li>
-          <li><strong>Safety copy</strong> If the export replaces a file, a .bak copy is kept.</li>
+          <li><strong>Nothing gets lost</strong> Lines that are cut off or badly written are no longer skipped: you see them in red, in the grid and in the list of issues.</li>
+          <li><strong>Fix them with a double-click</strong> The cursor goes to the error, explained in plain words.</li>
+          <li><strong>From JSONL to Parquet</strong> A Parquet file cannot hold them: the app asks before removing them.</li>
         </ul>
       </div>
       <div>
-        <h3>Fixes and Linux</h3>
+        <h3>Faster fixes</h3>
         <ul>
-          <li><strong>Empty conversations</strong> “Fix” offers two messages ready for you to write.</li>
-          <li><strong>Applications menu</strong> On Linux the icon is now correct, and the button confirms the addition.</li>
+          <li><strong>Suggested fix already filled in</strong> When there is only one solution you find it already written: check it and press OK.</li>
+          <li><strong>Full recovery</strong> After a crash the original lines of the JSONL file come back too.</li>
         </ul>
       </div>
     </div>
@@ -166,7 +166,7 @@
   <section id="who">
     <h2>Who it is for</h2>
     <dl class="facts">
-      <div><dt>People who prepare AI datasets</dt><dd>Read the examples one by one, fix a label, remove duplicates and export back to JSONL without writing a script.</dd></div>
+      <div><dt>People who prepare AI datasets</dt><dd>Read the examples one by one, fix a label, remove duplicates and save the JSONL without writing a script.</dd></div>
       <div><dt>People who run data pipelines</dt><dd>Open the file that broke the load, find the wrong value and fix it. Types and schema stay as expected.</dd></div>
       <div><dt>Analysts who work in Excel</dt><dd>A colleague sends you a .parquet and Excel does not open it with a double click: filter it and edit it here, and export it to CSV if you need to.</dd></div>
       <div><dt>People who keep large CSV archives</dt><dd>Import them and save them as Parquet: they take up less space, and every column keeps its type.</dd></div>
@@ -193,7 +193,7 @@
       <div><dt>Edits like Excel</dt><dd>Type in the cell, copy and paste from Excel, insert and duplicate rows. Undo works even after saving.</dd></div>
       <div><dt>Checks every value</dt><dd>Text cannot get into a number column. An ambiguous date such as 03/04/2026 is never guessed: the editor asks you to make it clear. An optional key column rejects duplicates and missing values.</dd></div>
       <div><dt>Imports CSV</dt><dd>Detects encoding, separator, number and date formats. ZIP codes keep their leading zeros.</dd></div>
-      <div><dt>Made for datasets</dt><dd>Imports and exports JSONL, shows prompts and conversations in full, summarizes embeddings, and finds duplicate rows, incomplete conversations, possible keys and personal data, and abnormal vectors.</dd></div>
+      <div><dt>Made for datasets</dt><dd>Opens and saves JSONL, shows prompts and conversations in full, summarizes embeddings, and finds duplicate rows, incomplete conversations, possible keys and personal data, and abnormal vectors.</dd></div>
       <div><dt>Opens nested structures</dt><dd>Structs, lists and maps can be read and edited as JSON.</dd></div>
       <div><dt>Saves without risking the file</dt><dd>Writes a temporary copy first, checks it, and only then replaces the original, which is kept as .bak. Warns you if another program changed the file, and recovers your changes after a crash.</dd></div>
     </dl>

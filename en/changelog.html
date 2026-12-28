@@ -44,6 +44,23 @@
     <li><a href="#plugin">Extension for VS Code and code-server</a></li>
   </ul>
   <h2 class="part" id="app">App for Windows and Linux</h2>
+  <section id="v1.6.0">
+    <h3>1.6.0 <time datetime="2026-12-28">28 December 2026</time></h3>
+    <h4>JSONL</h4>
+    <ul>
+      <li>A JSONL file opens as a document: “Save” rewrites the same file and changes only the values you edited. The rest stays identical byte for byte.</li>
+      <li>“Save as” lets you switch from JSONL to Parquet.</li>
+      <li>Lines that are not valid JSON are no longer skipped: they appear in red in the grid and in the list of issues, and are fixed with a double-click.</li>
+      <li>The file chosen to find duplicates may contain invalid lines.</li>
+      <li>Recovery after a crash keeps the original lines of the file.</li>
+    </ul>
+    <h4>Fixes</h4>
+    <ul>
+      <li>The suggested fix is already filled in when the window opens: just check it and press OK. You can remove it.</li>
+      <li>JSON errors are explained in the language of the app.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.6.0">Release on GitHub</a></p>
+  </section>
   <section id="v1.5.1">
     <h3>1.5.1 <time datetime="2026-12-28">28 December 2026</time></h3>
     <h4>Conversation and embedding check</h4>

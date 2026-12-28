@@ -66,13 +66,13 @@
         <p><strong>Versione 1.5.1</strong> Dal Microsoft Store, che lo aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.5.1/ParquetEdit-1.5.1-x86_64.AppImage">Scarica per Linux</a></div>
-        <p><strong>Versione 1.5.1</strong> AppImage da 100 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.6.0/ParquetEdit-1.6.0-x86_64.AppImage">Scarica per Linux</a></div>
+        <p><strong>Versione 1.6.0</strong> AppImage da 100 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
         <details>
           <summary>Come avviarlo su Linux</summary>
           <p>Apri il terminale nella cartella del file scaricato:</p>
-          <pre><code>chmod +x ParquetEdit-1.5.1-x86_64.AppImage
-./ParquetEdit-1.5.1-x86_64.AppImage</code></pre>
+          <pre><code>chmod +x ParquetEdit-1.6.0-x86_64.AppImage
+./ParquetEdit-1.6.0-x86_64.AppImage</code></pre>
           <p>Poi, nella scheda «Aiuto», scegli «Menu delle applicazioni»: i file .parquet si apriranno con un doppio clic.</p>
         </details>
       </div>
@@ -83,7 +83,7 @@
         <p><strong>Versione 0.2.2</strong> Lo stesso plugin per VS Code nel browser, anche da Open OnDemand. Da Open VSX.</p>
       </div>
     </div>
-    <p class="release"><a href="#novita">Novità dell'app 1.5.1</a> <a href="#novita-plugin">Novità del plugin 0.2.2</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
+    <p class="release"><a href="#novita">Novità dell'app 1.6.0</a> <a href="#novita-plugin">Novità del plugin 0.2.2</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
     <div class="app-top">
@@ -98,33 +98,33 @@
 
 <main>
   <section id="novita" class="news">
-    <h2>Novità dell'app 1.5.1</h2>
-    <p class="lead">Il controllo dei dataset segnala molti meno falsi allarmi, e un JSONL riesportato cambia solo dove lo hai modificato.</p>
+    <h2>Novità dell'app 1.6.0</h2>
+    <p class="lead">I file JSONL ora si aprono, si correggono e si salvano direttamente, senza cambiare una virgola fuori dalle tue modifiche.</p>
     <figure>
       <img src="img/controllo.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con l'elenco dei problemi di un dataset in basso e la spiegazione di quello scelto; a destra la conversazione, con un indirizzo email evidenziato">
       <figcaption>Un clic su un problema apre la conversazione nel punto da correggere. Il riquadro giallo spiega perché è un problema e come si corregge.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Controlli più precisi</h3>
+        <h3>JSONL come documento</h3>
         <ul>
-          <li><strong>Meno falsi allarmi</strong> Il controllo delle conversazioni usa le stesse regole del plugin per VS Code.</li>
-          <li><strong>Più formati</strong> Riconosce anche le conversazioni role/text e altri formati di chiamata agli strumenti.</li>
-          <li><strong>Problemi comuni, una volta sola</strong> Un problema di struttura presente in più di metà delle righe occupa una sola voce, con il numero di righe.</li>
+          <li><strong>Salva nello stesso file</strong> Cambiano solo i valori che modifichi; righe, campi e formato del resto restano identici.</li>
+          <li><strong>Copia di sicurezza</strong> Il primo salvataggio lascia una copia .bak del file com'era all'apertura.</li>
         </ul>
       </div>
       <div>
-        <h3>JSONL senza sorprese</h3>
+        <h3>Righe non valide</h3>
         <ul>
-          <li><strong>Cambia solo ciò che modifichi</strong> Quando riesporti un file importato, le altre righe e gli altri campi restano com'erano.</li>
-          <li><strong>Copia di sicurezza</strong> Se l'esportazione sostituisce un file, ne resta una copia .bak.</li>
+          <li><strong>Niente va perso</strong> Le righe interrotte o scritte male non vengono più saltate: le vedi in rosso, nella griglia e nell'elenco dei problemi.</li>
+          <li><strong>Un doppio clic per correggerle</strong> Il cursore va nel punto dell'errore, spiegato in italiano.</li>
+          <li><strong>Da JSONL a Parquet</strong> Un Parquet non può contenerle: l'app te lo chiede prima di toglierle.</li>
         </ul>
       </div>
       <div>
-        <h3>Correzioni e Linux</h3>
+        <h3>Correzioni più rapide</h3>
         <ul>
-          <li><strong>Conversazioni vuote</strong> «Correggi» propone due messaggi già pronti da scrivere.</li>
-          <li><strong>Menu delle applicazioni</strong> Su Linux l'icona è quella giusta e il pulsante conferma l'aggiunta.</li>
+          <li><strong>Proposta già inserita</strong> Quando la soluzione è una sola la trovi già scritta: controlla e premi OK.</li>
+          <li><strong>Recupero completo</strong> Dopo un'interruzione tornano anche le righe originali del JSONL.</li>
         </ul>
       </div>
     </div>
@@ -166,7 +166,7 @@
   <section id="per-chi">
     <h2>A chi è utile</h2>
     <dl class="facts">
-      <div><dt>Chi prepara dataset per l'AI</dt><dd>Leggi gli esempi uno per uno, correggi un'etichetta, togli i duplicati e riesporta in JSONL senza scrivere uno script.</dd></div>
+      <div><dt>Chi prepara dataset per l'AI</dt><dd>Leggi gli esempi uno per uno, correggi un'etichetta, togli i duplicati e salva il JSONL senza scrivere uno script.</dd></div>
       <div><dt>Chi gestisce pipeline di dati</dt><dd>Apri il file che ha fatto fallire il caricamento, trova il valore sbagliato e sistemalo. Tipi e schema restano quelli attesi.</dd></div>
       <div><dt>Chi analizza dati e lavora in Excel</dt><dd>Un collega ti manda un .parquet ed Excel non lo apre con un doppio clic: qui lo filtri, lo modifichi e, se serve, lo esporti in CSV.</dd></div>
       <div><dt>Chi conserva grandi archivi in CSV</dt><dd>Importali e salvali in Parquet: occupano meno spazio e ogni colonna mantiene il suo tipo.</dd></div>
@@ -193,7 +193,7 @@
       <div><dt>Modifica come in Excel</dt><dd>Scrivi nella cella, copia e incolla da Excel, inserisci e duplica righe. Annulla funziona anche dopo il salvataggio.</dd></div>
       <div><dt>Controlla ogni valore</dt><dd>Un testo in una colonna numerica non entra. Date come 31/12/2026 e numeri come 3,14 sì, convertiti nel tipo giusto. Una colonna chiave facoltativa rifiuta duplicati e valori mancanti.</dd></div>
       <div><dt>Importa i CSV</dt><dd>Riconosce codifica, separatore e virgola decimale. I CAP tengono lo zero iniziale e la provincia NA resta Napoli.</dd></div>
-      <div><dt>Pensato per i dataset</dt><dd>Importa ed esporta JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova righe duplicate, conversazioni incomplete, possibili chiavi e dati personali, vettori anomali.</dd></div>
+      <div><dt>Pensato per i dataset</dt><dd>Apre e salva i JSONL, mostra per intero prompt e conversazioni, riassume gli embedding e trova righe duplicate, conversazioni incomplete, possibili chiavi e dati personali, vettori anomali.</dd></div>
       <div><dt>Apre le strutture annidate</dt><dd>Struct, liste e mappe si leggono e si modificano come JSON.</dd></div>
       <div><dt>Salva senza rischiare il file</dt><dd>Scrive prima una copia temporanea, la verifica e solo dopo sostituisce l'originale, che resta come .bak. Avvisa se un altro programma ha cambiato il file e recupera le modifiche dopo un'interruzione.</dd></div>
     </dl>
