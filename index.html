@@ -83,7 +83,7 @@
         <p>Lo stesso plugin per VS Code nel browser, anche da Open OnDemand. Da Open VSX.</p>
       </div>
     </div>
-    <p class="release"><a href="#novita">Novità della versione 1.5</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
+    <p class="release"><a href="#novita">Novità della versione 1.5.1</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
     <div class="app-top">
@@ -98,34 +98,33 @@
 
 <main>
   <section id="novita" class="news">
-    <h2>Novità della versione 1.5</h2>
-    <p class="lead">Ogni funzione ha il suo pulsante, e ogni problema trovato ha una spiegazione e un modo per correggerlo.</p>
+    <h2>Novità della versione 1.5.1</h2>
+    <p class="lead">Il controllo dei dataset segnala molti meno falsi allarmi, e un JSONL riesportato cambia solo dove lo hai modificato.</p>
     <figure>
       <img src="img/controllo.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con l'elenco dei problemi di un dataset in basso e la spiegazione di quello scelto; a destra la conversazione, con un indirizzo email evidenziato">
       <figcaption>Un clic su un problema apre la conversazione nel punto da correggere. Il riquadro giallo spiega perché è un problema e come si corregge.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Un solo menu</h3>
+        <h3>Controlli più precisi</h3>
         <ul>
-          <li><strong>Schede e pulsanti</strong> File, Modifica, Righe, Colonne, Controlli, Vista e Aiuto: ogni scheda mostra i suoi pulsanti, con icona e nome.</li>
-          <li><strong>Sempre a portata</strong> Apri, Salva, Annulla e Ripeti restano visibili in ogni scheda.</li>
-          <li><strong>Pulsanti spenti</strong> Il suggerimento dice perché una funzione non è disponibile.</li>
+          <li><strong>Meno falsi allarmi</strong> Il controllo delle conversazioni usa le stesse regole del plugin per VS Code.</li>
+          <li><strong>Più formati</strong> Riconosce anche le conversazioni role/text e altri formati di chiamata agli strumenti.</li>
+          <li><strong>Problemi comuni, una volta sola</strong> Un problema di struttura presente in più di metà delle righe occupa una sola voce, con il numero di righe.</li>
         </ul>
       </div>
       <div>
-        <h3>Problemi spiegati</h3>
+        <h3>JSONL senza sorprese</h3>
         <ul>
-          <li><strong>Perché e come</strong> Per ogni problema leggi perché lo è e come si corregge, con «Correggi» accanto.</li>
-          <li><strong>Correzione proposta</strong> Quando la soluzione è una sola, l'app la prepara. Vale solo dopo OK, e puoi annullare.</li>
-          <li><strong>Guida ai problemi</strong> Nella scheda Aiuto, con un esempio per ciascuno.</li>
+          <li><strong>Cambia solo ciò che modifichi</strong> Quando riesporti un file importato, le altre righe e gli altri campi restano com'erano.</li>
+          <li><strong>Copia di sicurezza</strong> Se l'esportazione sostituisce un file, ne resta una copia .bak.</li>
         </ul>
       </div>
       <div>
-        <h3>Controlli più facili da trovare</h3>
+        <h3>Correzioni e Linux</h3>
         <ul>
-          <li><strong>Avviso all'apertura</strong> Se il file contiene conversazioni o embedding, l'app propone di controllarli. Puoi disattivarlo.</li>
-          <li><strong>Cerca doppioni in un altro file</strong> Trova le conversazioni presenti sia nel file aperto sia in un altro, per esempio addestramento e test.</li>
+          <li><strong>Conversazioni vuote</strong> «Correggi» propone due messaggi già pronti da scrivere.</li>
+          <li><strong>Menu delle applicazioni</strong> Su Linux l'icona è quella giusta e il pulsante conferma l'aggiunta.</li>
         </ul>
       </div>
     </div>

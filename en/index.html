@@ -83,7 +83,7 @@
         <p>The same extension for VS Code in the browser, including Open OnDemand. From Open VSX.</p>
       </div>
     </div>
-    <p class="release"><a href="#whats-new">What’s new in version 1.5</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
+    <p class="release"><a href="#whats-new">What’s new in version 1.5.1</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Demo: editable table">
     <div class="app-top">
@@ -98,34 +98,33 @@
 
 <main>
   <section id="whats-new" class="news">
-    <h2>What’s new in version 1.5</h2>
-    <p class="lead">Every function has its own button, and every issue found comes with an explanation and a way to fix it.</p>
+    <h2>What’s new in version 1.5.1</h2>
+    <p class="lead">The dataset check raises far fewer false alarms, and a JSONL file you export again changes only where you edited it.</p>
     <figure>
       <img src="../img/controllo-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with the list of issues in a dataset at the bottom and the explanation of the selected one; on the right the conversation, with an email address highlighted">
       <figcaption>Click an issue to open the conversation where it needs fixing. The yellow box explains why it is a problem and how to fix it.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>One menu</h3>
+        <h3>More accurate checks</h3>
         <ul>
-          <li><strong>Tabs and buttons</strong> File, Edit, Rows, Columns, Checks, View and Help: each tab shows its buttons, with an icon and a name.</li>
-          <li><strong>Always at hand</strong> Open, Save, Undo and Redo stay visible in every tab.</li>
-          <li><strong>Buttons that are off</strong> The tooltip says why a function is not available.</li>
+          <li><strong>Fewer false alarms</strong> The conversation check uses the same rules as the VS Code extension.</li>
+          <li><strong>More formats</strong> It also recognizes role/text conversations and more tool-call formats.</li>
+          <li><strong>Common issues, listed once</strong> A structural issue found in more than half of the rows takes up a single entry, with the number of rows.</li>
         </ul>
       </div>
       <div>
-        <h3>Issues explained</h3>
+        <h3>JSONL without surprises</h3>
         <ul>
-          <li><strong>Why and how</strong> For each issue you read why it is a problem and how to fix it, with the Fix button next to it.</li>
-          <li><strong>Proposed correction</strong> When there is only one solution, the app prepares it. It applies only after OK, and you can undo it.</li>
-          <li><strong>Issue guide</strong> In the Help tab, with an example for each.</li>
+          <li><strong>Only your edits change</strong> When you export an imported file again, the other rows and fields stay as they were.</li>
+          <li><strong>Safety copy</strong> If the export replaces a file, a .bak copy is kept.</li>
         </ul>
       </div>
       <div>
-        <h3>Checks that are easier to find</h3>
+        <h3>Fixes and Linux</h3>
         <ul>
-          <li><strong>Notice on opening</strong> If the file contains conversations or embeddings, the app offers to check them. You can turn it off.</li>
-          <li><strong>Find duplicates in another file</strong> Finds conversations that are both in the open file and in another one, such as training and test sets.</li>
+          <li><strong>Empty conversations</strong> “Fix” offers two messages ready for you to write.</li>
+          <li><strong>Applications menu</strong> On Linux the icon is now correct, and the button confirms the addition.</li>
         </ul>
       </div>
     </div>
