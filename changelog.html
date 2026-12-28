@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog, Parquet Edit</title>
-<meta name="description" content="Le modifiche di ogni versione di Parquet Edit.">
+<meta name="description" content="Le modifiche di ogni versione dell'app e del plugin Parquet Edit.">
 <link rel="canonical" href="https://parquetedit.tangram.page/changelog.html">
 <link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/changelog.html">
 <link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/changelog.html">
@@ -38,21 +38,27 @@
 </div></header>
 <main class="text">
   <h1>Changelog</h1>
+  <p>L'app e il plugin si sviluppano in parallelo, ciascuno con la sua numerazione.</p>
+  <ul class="parts">
+    <li><a href="#app">App per Windows e Linux</a></li>
+    <li><a href="#plugin">Plugin per VS Code e code-server</a></li>
+  </ul>
+  <h2 class="part" id="app">App per Windows e Linux</h2>
   <section id="v1.5.1">
-    <h2>1.5.1 <time datetime="2026-12-28">28 dicembre 2026</time></h2>
-    <h3>Controllo di conversazioni ed embedding</h3>
+    <h3>1.5.1 <time datetime="2026-12-28">28 dicembre 2026</time></h3>
+    <h4>Controllo di conversazioni ed embedding</h4>
     <ul>
       <li>Molti meno falsi allarmi, con gli stessi controlli del plugin per VS Code.</li>
       <li>Riconosciuti anche il formato role/text e altri formati di chiamata agli strumenti.</li>
       <li>Un problema di struttura comune a più di metà delle righe compare una volta sola, con il numero di righe.</li>
       <li>Per una conversazione vuota, «Correggi» propone due messaggi da scrivere.</li>
     </ul>
-    <h3>JSONL</h3>
+    <h4>JSONL</h4>
     <ul>
       <li>Riesportando un file importato cambiano solo i campi modificati. Prima l'esportazione poteva aggiungere campi null e scrivere come testo le conversazioni di tipi misti.</li>
       <li>Se l'esportazione sostituisce un file, ne resta una copia .bak.</li>
     </ul>
-    <h3>Linux</h3>
+    <h4>Linux</h4>
     <ul>
       <li>Icona corretta nel menu delle applicazioni.</li>
       <li>«Menu delle applicazioni» conferma l'aggiunta e chiede prima di togliere la voce.</li>
@@ -60,14 +66,14 @@
     <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.5.1">Release su GitHub</a></p>
   </section>
   <section id="v1.5.0">
-    <h2>1.5.0 <time datetime="2026-12-25">25 dicembre 2026</time></h2>
-    <h3>Menu</h3>
+    <h3>1.5.0 <time datetime="2026-12-25">25 dicembre 2026</time></h3>
+    <h4>Menu</h4>
     <ul>
       <li>Un solo menu a schede al posto di menu e barra: ogni funzione ha un pulsante con icona e nome.</li>
       <li>Nuova scheda Controlli, con i controlli del dataset, delle conversazioni e degli embedding.</li>
       <li>I pulsanti spenti dicono perché non sono disponibili.</li>
     </ul>
-    <h3>Controllo di conversazioni ed embedding</h3>
+    <h4>Controllo di conversazioni ed embedding</h4>
     <ul>
       <li>Per ogni problema, la spiegazione e il modo di correggerlo, con «Correggi» accanto.</li>
       <li>Correzione proposta quando la soluzione è una sola: vale solo dopo OK.</li>
@@ -78,7 +84,7 @@
     <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.5.0">Release su GitHub</a></p>
   </section>
   <section id="v1.4.1">
-    <h2>1.4.1 <time datetime="2026-12-25">25 dicembre 2026</time></h2>
+    <h3>1.4.1 <time datetime="2026-12-25">25 dicembre 2026</time></h3>
     <ul>
       <li>Corrette alcune scritte tagliate nella barra del filtro.</li>
       <li>Nell'importazione CSV, il tipo decimale mostra per intero il numero di cifre e di decimali.</li>
@@ -86,15 +92,15 @@
     <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.4.1">Release su GitHub</a></p>
   </section>
   <section id="v1.4.0">
-    <h2>1.4.0 <time datetime="2026-12-25">25 dicembre 2026</time></h2>
-    <h3>Dataset per l'AI</h3>
+    <h3>1.4.0 <time datetime="2026-12-25">25 dicembre 2026</time></h3>
+    <h4>Dataset per l'AI</h4>
     <ul>
       <li>Controllo di conversazioni ed embedding (Ctrl+Maiusc+K), con l'elenco dei problemi: ruoli fuori ordine, messaggi vuoti, risposte mancanti, chiamate a strumenti incomplete, vettori anomali.</li>
       <li>Segnalazione di possibili chiavi API e dati personali, riconosciuti dalla forma: può sbagliare o non trovarne alcuni.</li>
       <li>Confronto con un altro file, per trovare le conversazioni in comune con il test.</li>
       <li>Correzione di un messaggio alla volta, con Annulla.</li>
     </ul>
-    <h3>Lingue e aggiornamenti</h3>
+    <h4>Lingue e aggiornamenti</h4>
     <ul>
       <li>Interfaccia anche in spagnolo e in russo, con numeri e date secondo la lingua.</li>
       <li>Importazione dei CSV in Windows-1251, la codifica di Excel in russo.</li>
@@ -103,8 +109,8 @@
     <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.4.0">Release su GitHub</a></p>
   </section>
   <section id="v1.3.0">
-    <h2>1.3.0 <time datetime="2026-12-25">25 dicembre 2026</time></h2>
-    <h3>Protezione dei dati</h3>
+    <h3>1.3.0 <time datetime="2026-12-25">25 dicembre 2026</time></h3>
+    <h4>Protezione dei dati</h4>
     <ul>
       <li>Avviso prima di sovrascrivere un file cambiato da un altro programma.</li>
       <li>I file di tabelle Delta, Iceberg e Hudi si aprono in sola lettura.</li>
@@ -112,14 +118,14 @@
       <li>Recupero delle modifiche non salvate dopo un'interruzione.</li>
       <li>Colonna chiave facoltativa, senza duplicati né valori mancanti.</li>
     </ul>
-    <h3>Dataset per l'AI</h3>
+    <h4>Dataset per l'AI</h4>
     <ul>
       <li>Importazione ed esportazione JSONL.</li>
       <li>Pannello di lettura (F7) per testi lunghi e conversazioni.</li>
       <li>Embedding riassunti in una riga.</li>
       <li>Controllo del dataset (Ctrl+Maiusc+D): righe duplicate, celle vuote, lunghezza dei testi.</li>
     </ul>
-    <h3>Linux e lingue</h3>
+    <h4>Linux e lingue</h4>
     <ul>
       <li>Prima versione per Linux, in un unico file AppImage.</li>
       <li>Interfaccia in italiano e in inglese.</li>
@@ -128,7 +134,7 @@
     <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.3.0">Release su GitHub</a></p>
   </section>
   <section id="v1.2.0">
-    <h2>1.2.0 <time datetime="2026-12">dicembre 2026</time></h2>
+    <h3>1.2.0 <time datetime="2026-12">dicembre 2026</time></h3>
     <p>Prima versione pubblica, per Windows, dal Microsoft Store.</p>
     <ul>
       <li>Modifica delle celle con controllo del valore sul tipo della colonna.</li>
@@ -139,6 +145,25 @@
       <li>Struct, liste e mappe modificabili come JSON.</li>
       <li>Salvataggio atomico con copia .bak.</li>
     </ul>
+  </section>
+  <h2 class="part" id="plugin">Plugin per VS Code e code-server</h2>
+  <section id="plugin-0.2.2">
+    <h3>0.2.2 <time datetime="2026-12-26">26 dicembre 2026</time></h3>
+    <ul>
+      <li>Molti meno falsi allarmi, dopo una prova su dataset pubblici: system vuoti, domande con la risposta in un'altra colonna, altri formati di chiamata agli strumenti, indirizzi segnaposto e d'ufficio, numeri che non sono telefoni o carte.</li>
+      <li>Un problema di struttura comune a più di metà delle righe compare una volta sola.</li>
+      <li>Legge le conversazioni role/text.</li>
+      <li>Trova Python negli ambienti virtuali e conda della cartella personale.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/plugin-vscode-0.2.2">Release su GitHub</a></p>
+  </section>
+  <section id="plugin-0.2.1">
+    <h3>0.2.1 <time datetime="2026-12-26">26 dicembre 2026</time></h3>
+    <ul>
+      <li>Prima versione nei cataloghi Visual Studio Marketplace e Open VSX.</li>
+      <li>Sostituisce le versioni distribuite su GitHub (0.1.x e 0.2.0) e propone di rimuoverle.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/plugin-vscode-0.2.1">Release su GitHub</a></p>
   </section>
 </main>
 <footer><span>Creato da <a href="https://tangram.page">Massimo Camplone</a></span><a href="./">Parquet Edit</a><a href="privacy.html">Privacy</a></footer>

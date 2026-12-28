@@ -58,6 +58,7 @@ a.button:hover { background: #ffcd57; }
 .get ms-store-badge::part(img) { width: 100%; height: auto; }
 .get .code p + .pick { min-height: 0; margin-top: 1.25rem; }
 .get p { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
+.get p strong { display: block; }
 [data-os="windows"] .lin .button, [data-os="linux"] .win .button { background: transparent; color: #fff; }
 [data-os="windows"] .lin .button:hover, [data-os="linux"] .win .button:hover { background: rgb(255 190 40 / .18); }
 .get details { margin-top: .6rem; }
@@ -65,7 +66,7 @@ a.button:hover { background: #ffcd57; }
 .get pre { margin: .75rem 0 0; padding: .75rem .9rem; overflow-x: auto; border-radius: 6px; background: var(--ink); font-size: .875rem; line-height: 1.5; }
 .pitch .release { max-width: none; margin-top: 2rem; font-size: 1.0625rem; }
 .release a { color: #fff; font-weight: 500; }
-.release a:first-child { font-weight: 700; margin-right: .75rem; }
+.release a[href^="#"] { font-weight: 700; margin-right: .75rem; }
 
 /* finestra dimostrativa */
 .app {
@@ -139,9 +140,11 @@ footer span { margin-right: auto; }
 .text h2 { font-size: 1.25rem; letter-spacing: -.01em; margin-top: 2.25rem; }
 .text p { margin-top: .75rem; }
 .text section { width: auto; margin-top: 3rem; padding-top: 1.5rem; border-top: 3px solid var(--amber); }
-.text section h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: 0; font-size: 1.75rem; }
+.text section h2, .text section h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: 0; font-size: 1.75rem; }
 .text time { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
-.text h3 { margin: 1.5rem 0 0; font-size: 1.0625rem; }
+.text h3, .text h4 { margin: 1.5rem 0 0; font-size: 1.0625rem; }
+.text .part { margin-top: 4rem; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem); }
+.text .part + section { margin-top: 1.5rem; }
 .text ul { margin: .5rem 0 0; padding-left: 1.2rem; }
 .text li { margin-top: .35rem; }
 
@@ -156,7 +159,7 @@ footer span { margin-right: auto; }
   .bar nav a[href^="#"] { display: none; }
   .bar > span { white-space: nowrap; }
   .hero { background-size: 100% calc(100% - 7rem); }
-  .release a:first-child { display: block; margin-bottom: .4rem; }
+  .release a[href^="#"] { display: block; width: fit-content; margin-bottom: .4rem; }
   .sizes thead { position: absolute; clip-path: inset(50%); }
   .sizes tr { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; padding-block: 1rem; border-top: 1px solid var(--line); }
   .sizes tbody th, .sizes td { border: 0; padding: .15rem 0; }

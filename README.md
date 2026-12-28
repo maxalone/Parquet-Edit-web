@@ -9,8 +9,10 @@ Le pagine italiane sono nella radice, quelle inglesi in `en/`. `lang.js` apre al
 Prima di pubblicare il sito devono esistere la versione nel Microsoft Store (https://apps.microsoft.com/detail/9N03N290FCQT) e la release su GitHub con l'AppImage. Poi aggiornare, in italiano e in inglese:
 
 1. `index.html`: link dell'AppImage, comandi, dimensione del file e sezione delle novità;
-2. `changelog.html`: la versione nuova in cima, con data, modifiche e link alla release;
+2. `changelog.html`: la versione nuova in cima alla parte dell'app, con data, modifiche e link alla release;
 3. `privacy.html`, se cambia ciò che l'app o il sito fa con i dati.
+
+App e plugin per VS Code hanno numerazioni e novità separate. Per una versione nuova del plugin, già pubblicata nei due cataloghi, aggiornare in italiano e in inglese: il numero sotto i due pulsanti e la sezione delle novità del plugin in `index.html`, la parte del plugin in `changelog.html` e, se serve, `privacy.html`.
 
 `platform.js` evidenzia il pulsante del sistema di chi visita. Il pulsante per Windows è il badge ufficiale di Microsoft, caricato da get.microsoft.com; se non si carica resta il link normale allo Store.
 
