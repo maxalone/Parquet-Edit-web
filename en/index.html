@@ -82,9 +82,12 @@
         <p><strong>Version 0.4.0</strong> For VS Code on your computer, from the Visual Studio Marketplace. Check and fix chat datasets and embeddings, also on remote servers.</p>
         <div class="pick"><a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Extension for code-server</a></div>
         <p><strong>Version 0.4.0</strong> The same extension for VS Code in the browser, including Open OnDemand. From Open VSX.</p>
+        <div class="pick"><a class="button" href="https://pypi.org/project/parquet-edit-jupyterlab/">Extension for JupyterLab</a></div>
+        <p><strong>Version 0.4.1</strong> The same checks inside JupyterLab 4, on Linux. From PyPI, with pip:</p>
+        <pre><code>pip install parquet-edit-jupyterlab</code></pre>
       </div>
     </div>
-    <p class="release"><a href="#whats-new">What’s new in app 1.7.0</a> <a href="#whats-new-extension">What’s new in extension 0.4.0</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
+    <p class="release"><a href="#whats-new">What’s new in app 1.7.0</a> <a href="#whats-new-extension">What’s new in extension 0.4.0</a> <a href="#whats-new-jupyterlab">Extension 0.4.1 for JupyterLab</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Demo: editable table">
     <div class="app-top">
@@ -164,6 +167,39 @@
       </div>
     </div>
     <p class="note"><a href="changelog.html#plugin">All extension versions</a></p>
+  </section>
+
+  <section id="whats-new-jupyterlab" class="news">
+    <h2>Extension 0.4.1 for JupyterLab</h2>
+    <p class="lead">If you work in notebooks, you can check and fix chat datasets without leaving JupyterLab. The checks and the panel are the same as in the VS Code extension.</p>
+    <figure>
+      <img src="../img/jupyterlab-en.png" width="1920" height="1140" loading="lazy" alt="A Parquet file open in JupyterLab: on the left the list of checks and issues, on the right the explanation and the conversation to fix">
+      <figcaption>Double-click a Parquet file to open it. For a JSONL file, right-click and choose “Parquet Edit: check and fix”.</figcaption>
+    </figure>
+    <div class="groups">
+      <div>
+        <h3>Where the data is</h3>
+        <ul>
+          <li><strong>On the JupyterLab server</strong> Files are processed there, including in an Open OnDemand session.</li>
+          <li><strong>No external services</strong> The extension does not connect to other sites and collects no data.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Only you save</h3>
+        <ul>
+          <li><strong>No automatic writes</strong> JupyterLab’s auto save does not touch these files.</li>
+          <li><strong>Safety copy</strong> On the first save, the original file stays next to it as .bak.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Installation</h3>
+        <ul>
+          <li><strong>One command</strong> <code>pip install parquet-edit-jupyterlab</code> in the environment of JupyterLab, then restart it.</li>
+          <li><strong>What you need</strong> JupyterLab 4 and Python 3.9 or later. Tested on Linux.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><a href="https://pypi.org/project/parquet-edit-jupyterlab/">Page on PyPI</a> · <a href="changelog.html#jupyterlab">All versions for JupyterLab</a></p>
   </section>
 
   <section id="who">

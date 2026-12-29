@@ -14,6 +14,8 @@ Prima di pubblicare il sito devono esistere la versione nel Microsoft Store (htt
 
 App e plugin per VS Code hanno numerazioni e novità separate. Per una versione nuova del plugin, già pubblicata nei due cataloghi, aggiornare in italiano e in inglese: il numero sotto i due pulsanti e la sezione delle novità del plugin in `index.html`, la parte del plugin in `changelog.html` e, se serve, `privacy.html`.
 
+L'estensione per JupyterLab ha una terza numerazione. Per una versione nuova, già pubblicata su PyPI, aggiornare in italiano e in inglese: il numero sotto il suo pulsante e la sua sezione in `index.html`, la sua parte in `changelog.html` e, se serve, `privacy.html`.
+
 `platform.js` evidenzia il pulsante del sistema di chi visita. Il pulsante per Windows è il badge ufficiale di Microsoft, caricato da get.microsoft.com; se non si carica resta il link normale allo Store.
 
 I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.

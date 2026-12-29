@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog, Parquet Edit</title>
-<meta name="description" content="What changed in each version of the Parquet Edit app and extension.">
+<meta name="description" content="What changed in each version of the Parquet Edit app, the extension and the JupyterLab extension.">
 <link rel="canonical" href="https://parquetedit.tangram.page/en/changelog.html">
 <link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/changelog.html">
 <link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/changelog.html">
@@ -38,10 +38,11 @@
 </div></header>
 <main class="text">
   <h1>Changelog</h1>
-  <p>The app and the extension are developed in parallel, each with its own version numbers.</p>
+  <p>The app, the extension and the JupyterLab extension are developed in parallel, each with its own version numbers.</p>
   <ul class="parts">
     <li><a href="#app">App for Windows and Linux</a></li>
     <li><a href="#plugin">Extension for VS Code and code-server</a></li>
+    <li><a href="#jupyterlab">Extension for JupyterLab</a></li>
   </ul>
   <h2 class="part" id="app">App for Windows and Linux</h2>
   <section id="v1.7.0">
@@ -214,6 +215,16 @@
       <li>It replaces the versions distributed on GitHub (0.1.x and 0.2.0), which it offers to remove.</li>
     </ul>
     <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/plugin-vscode-0.2.1">Release on GitHub</a></p>
+  </section>
+  <h2 class="part" id="jupyterlab">Extension for JupyterLab</h2>
+  <section id="jupyterlab-0.4.1">
+    <h3>0.4.1 <time datetime="2026-12-29">29 December 2026</time></h3>
+    <ul>
+      <li>First version on <a href="https://pypi.org/project/parquet-edit-jupyterlab/">PyPI</a>, for JupyterLab 4. It has the same checks, panel and report as the VS Code extension 0.4.0.</li>
+      <li>JupyterLab’s auto save does not write the datasets: they are saved only when you ask.</li>
+      <li>Refuses PyArrow earlier than 14.0.1, which could run code hidden in a Parquet file (CVE-2023-47248).</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/jupyterlab-0.4.1">Release on GitHub</a></p>
   </section>
 </main>
 <footer><span>Created by <a href="https://tangram.page">Massimo Camplone</a></span><a href="./">Parquet Edit</a><a href="privacy.html">Privacy</a></footer>

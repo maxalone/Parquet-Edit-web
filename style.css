@@ -118,6 +118,7 @@ main > section { width: var(--page); margin-inline: auto; padding-top: clamp(4re
 .groups li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
 .groups li:last-child { border-bottom: 0; }
 .groups strong { display: block; }
+.groups code { overflow-wrap: anywhere; }
 .sizes { width: 100%; margin-top: 2.25rem; border-collapse: collapse; }
 .sizes th, .sizes td { padding: .9rem 1rem .9rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
 .sizes thead th { border-top: 0; padding-block: .4rem; font-size: .95rem; color: var(--ink-soft); }
