@@ -1,0 +1,38 @@
+/* pagina della versione nel browser: usa style.css; i colori dell'interfaccia del plugin arrivano da qui */
+.tool-head { width: var(--page); margin: clamp(1.75rem, 4vw, 3rem) auto 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: end; }
+.tool-head h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; }
+.tool-head p { max-width: 40rem; margin-top: .9rem; color: var(--ink-soft); }
+.tool-head .button { border: 0; font: inherit; font-weight: 700; font-size: 1.125rem; cursor: pointer; white-space: nowrap; }
+.tool-head .button:hover { background: #ffcd57; }
+.tool-head small { display: block; margin-top: .5rem; color: var(--ink-soft); font-size: .95rem; }
+.engine { width: var(--page); min-height: 1.6rem; margin: 1.25rem auto .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-size: 1rem; }
+.engine progress { width: 9rem; height: .5rem; accent-color: var(--blue); }
+.engine .bad { color: var(--error); font-weight: 600; }
+.tool { width: min(84rem, 100% - 2.5rem); margin-inline: auto; border: 1px solid #b9c6e4; border-radius: 10px; overflow: hidden; }
+.tool > .name { display: flex; flex-wrap: wrap; gap: .1rem .75rem; padding: .55rem .9rem; background: #eef2fb; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.tool > .name strong { font-weight: 600; overflow-wrap: anywhere; }
+.tool > .name span { color: var(--ink-soft); }
+.tool > .warn { padding: .7rem .9rem; background: var(--edited); font-size: .95rem; }
+.drag .tool, .drag .tool-head .button { outline: 3px solid var(--amber); outline-offset: 2px; }
+[hidden] { display: none !important; }
+#app {
+  --vscode-foreground: var(--ink); --vscode-font-size: 15px; --vscode-font-family: inherit; --vscode-editor-font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --vscode-editor-font-size: 13.5px; --vscode-button-secondaryBackground: #e6ebf7; --vscode-button-secondaryForeground: var(--ink);
+  --vscode-button-secondaryHoverBackground: #d7dff2; --vscode-button-background: var(--blue); --vscode-button-foreground: #fff;
+  --vscode-button-hoverBackground: var(--blue-deep); --vscode-focusBorder: var(--blue); --vscode-input-foreground: var(--ink); --vscode-input-background: #fff;
+  --vscode-panel-border: var(--line); --vscode-descriptionForeground: var(--ink-soft); --vscode-list-hoverBackground: #f3f6fd;
+  --vscode-list-activeSelectionBackground: #dbe6fd; --vscode-list-activeSelectionForeground: var(--ink); --vscode-errorForeground: var(--error);
+  height: clamp(30rem, 78vh, 54rem);
+}
+#app .bar { font-weight: 400; }
+#app .bar select { display: none; }     /* la lingua e' quella della pagina */
+#app h2 { letter-spacing: 0; }
+@media (max-width: 44rem) {
+  .tool-head { grid-template-columns: 1fr; }
+  .tool { width: calc(100% - 1rem); }
+  /* sul telefono scorre la pagina; solo l'elenco ha un'altezza sua */
+  #app { height: auto; }
+  #app .left { height: auto; }
+  #app .list { flex: none; max-height: 17rem; }
+  #app .right { overflow: visible; }
+}

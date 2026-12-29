@@ -1,0 +1,10 @@
+{"id": 1, "messages": [{"role": "user", "content": "Come si apre un file Parquet in Python?"}, {"role": "assistant", "content": "Con pyarrow: pq.read_table('ordini.parquet') restituisce una tabella."}]}
+{"id": 2, "messages": [{"role": "user", "content": "Che differenza c'è tra JSON e JSONL?"}, {"role": "asistant", "content": "Un JSONL contiene un oggetto JSON per riga, quindi si legge un pezzo alla volta."}]}
+{"id": 3, "messages": [{"role": "user", "content": "Scrivi un oggetto per una mail che sposta una riunione."}, {"role": "assistant", "content": "La riunione di giovedì passa a venerdì alle 10."}]}
+{"id": 4, "messages": [{"role": "user", "content": "Riassumi in una frase: il server è stato riavviato due volte nella notte per un aggiornamento."}, {"role": "assistant", "content": ""}]}
+{"id": 5, "messages": [{"role": "user", "content": "Quanti giorni ha febbraio in un anno bisestile?"}, {"role": "assistant", "content": "Ventinove."}]}
+{"id": 6, "messages": [{"role": "user", "content": "Dammi tre nomi per una variabile che conta le righe."}]}
+{"id": 7, "messages": [{"role": "user", "content": "Come si chiude un file in Python?"}, {"role": "assistant", "content": "Usa with open(...): si chiude da solo."}
+{"id": 8, "messages": [{"role": "user", "content": "A chi scrivo per il rimborso?"}, {"role": "assistant", "content": "Scrivi a giulia.neri@officina-inventata.it e allega la ricevuta."}]}
+{"id": 9, "messages": [{"role": "user", "content": "Converti 3,5 km in metri."}, {"role": "assistant", "content": "3.500 metri."}]}
+{"id": 10, "messages": [{"role": "user", "content": "Quanti giorni ha febbraio in un anno bisestile?"}, {"role": "assistant", "content": "Ventinove."}]}

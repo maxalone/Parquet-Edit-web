@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- qui si aprono i file di chi visita: nessun codice di altri. Le visite le conta browser/stats.js, che puo' solo chiamare Matomo come immagine -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://sg-matomo.azurewebsites.net/matomo.php; form-action 'none'; base-uri 'none'">
+<title>Controlla e correggi un dataset nel browser, Parquet Edit</title>
+<meta name="description" content="Apri un Parquet o un JSONL di conversazioni, trova i problemi, correggili e scarica una copia. Senza installare niente: il file resta sul tuo computer.">
+<link rel="canonical" href="https://parquetedit.tangram.page/browser.html">
+<link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/browser.html">
+<link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/browser.html">
+<link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/browser.html">
+<script src="lang.js"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="browser/view.css">
+<link rel="stylesheet" href="browser/page.css">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Controlla e correggi un dataset nel browser, Parquet Edit">
+<meta property="og:description" content="Apri un Parquet o un JSONL di conversazioni, trova i problemi, correggili e scarica una copia. Senza installare niente: il file resta sul tuo computer.">
+<meta property="og:url" content="https://parquetedit.tangram.page/browser.html">
+<meta property="og:image" content="https://parquetedit.tangram.page/img/controllo.png">
+</head>
+<body>
+<header class="plain-bar"><div class="bar">
+  <img src="img/icon.png" alt="" width="36" height="36">
+  <a href="./">Parquet Edit</a>
+  <nav aria-label="Lingua"><a href="en/browser.html" hreflang="en" lang="en" data-lang="en">English</a></nav>
+</div></header>
+<main>
+  <div class="tool-head">
+    <div><h1>Controlla un dataset nel browser</h1><p>Apri un Parquet o un JSONL: trovi errori nelle conversazioni, chiavi e dati personali, li correggi e scarichi una copia. Non si installa niente e il file resta sul tuo computer.</p></div>
+    <div><button type="button" class="button" id="apri">Apri un tuo file</button><small>o trascinalo qui. Fino a 100 MB.</small></div>
+  </div>
+  <div class="engine"><span id="stato" role="status"></span><progress id="avanza" max="100" hidden aria-labelledby="stato"></progress><noscript>Per usare questa pagina serve JavaScript.</noscript></div>
+  <div class="tool">
+    <div class="name"><strong id="nome"></strong><span id="esempio">Esempio con dati inventati</span></div>
+    <div class="warn" id="avviso" role="alert" hidden>Il nome fa pensare a un file di una tabella Delta, Iceberg o Hudi. Da qui la cartella non si vede: se è così, non sostituire l'originale con la copia corretta, perché la tabella si rovinerebbe. Usa il motore della tabella.</div>
+    <div id="app" role="group" aria-label="Problemi del file e correzioni"></div>
+  </div>
+  <input type="file" id="scegli" accept=".parquet,.pq,.jsonl,.ndjson" hidden>
+  <section>
+    <h2>Come funziona</h2>
+    <dl class="facts">
+      <div><dt>Il file non parte da qui</dt><dd>I controlli girano dentro il browser. Da questo sito si scarica il motore. A Matomo, il contatore di visite del sito, arriva che hai aperto un file o scaricato una copia o un report, mai il nome o il contenuto. Una volta caricata funziona anche senza rete.</dd></div>
+      <div><dt>L'originale non cambia</dt><dd>Scarichi una copia con le tue correzioni. In un JSONL le righe che non tocchi restano identiche. Se chiudi la pagina prima di scaricarla, le correzioni vanno perse.</dd></div>
+      <div><dt>Che cosa controlla</dt><dd>Ruoli sbagliati, messaggi vuoti, risposte mancanti, righe JSONL non valide, chiamate a strumenti incomplete, possibili chiavi e dati personali in ogni colonna di testo, righe doppie, embedding anomali.</dd></div>
+      <div><dt>Un report da condividere</dt><dd>Dice quanti problemi sono stati trovati, corretti, ignorati e rimasti, e conferma che cosa è cambiato nel file. Non mostra i valori trovati, né le righe che contenevano chiavi o dati personali.</dd></div>
+      <div><dt>Quando serve l'app</dt><dd>Per i file oltre 100 MB, per modificare qualsiasi cella e per importare i CSV c'è <a href="./#scarica">Parquet Edit per Windows e Linux</a>. Sui server c'è il <a href="./#novita-plugin">plugin per VS Code</a>.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><span>Creato da <a href="https://tangram.page">Massimo Camplone</a></span><a href="./">Parquet Edit</a><a href="privacy.html">Privacy</a><a href="browser/LICENSES.txt">Licenze</a><a href="https://github.com/maxalone/Parquet-Edit/issues">Assistenza</a></footer>
+<script src="browser/stats.js"></script>
+<script src="browser/host.js" data-root="browser/"></script>
+<script src="browser/view.js"></script>
+</body>
+</html>

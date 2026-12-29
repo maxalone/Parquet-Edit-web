@@ -44,6 +44,19 @@
     <li><a href="#plugin">Extension for VS Code and code-server</a></li>
   </ul>
   <h2 class="part" id="app">App for Windows and Linux</h2>
+  <section id="v1.7.0">
+    <h3>1.7.0 <time datetime="2026-12-29">29 December 2026</time></h3>
+    <ul>
+      <li>One command, “Check everything” (Ctrl+Shift+K), runs every check on any file and counts the issues found, fixed, deleted, ignored and left.</li>
+      <li>Keys and personal data are searched in every text column, not only in conversations.</li>
+      <li>Duplicate rows are listed among the issues.</li>
+      <li>“Create report” compares the original file with the saved one and writes an HTML page or a JSON file you can share, without the values found.</li>
+      <li>Tool calls written in the text inside <code>&lt;tool_call&gt;</code> are checked: those that are not valid JSON are reported.</li>
+      <li>Python code and system services are no longer taken for email addresses.</li>
+      <li>Command line, from source and with the AppImage: <code>--check</code> checks a file, writes the report and exits with a different code if it finds issues.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/v1.7.0">Release on GitHub</a></p>
+  </section>
   <section id="v1.6.0">
     <h3>1.6.0 <time datetime="2026-12-28">28 December 2026</time></h3>
     <h4>JSONL</h4>
@@ -164,6 +177,16 @@
     </ul>
   </section>
   <h2 class="part" id="plugin">Extension for VS Code and code-server</h2>
+  <section id="plugin-0.4.0">
+    <h3>0.4.0 <time datetime="2026-12-29">29 December 2026</time></h3>
+    <ul>
+      <li>One “Check everything” with a list of all the checks: issues found, fixed, deleted, ignored and left.</li>
+      <li>Keys and personal data are searched in every text column. Duplicate rows are listed among the issues.</li>
+      <li>“Create report”: an HTML page or a JSON file you can share, without the values found.</li>
+      <li>Reads tool calls written inside <code>&lt;tool_call&gt;</code> and reports those that are not valid JSON. Python code is no longer taken for an email address.</li>
+    </ul>
+    <p><a href="https://github.com/maxalone/Parquet-Edit/releases/tag/plugin-vscode-0.4.0">Release on GitHub</a></p>
+  </section>
   <section id="plugin-0.3.0">
     <h3>0.3.0 <time datetime="2026-12-28">28 December 2026</time></h3>
     <ul>

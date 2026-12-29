@@ -50,6 +50,10 @@ h1 span { display: block; }
   background: var(--amber); color: var(--ink); font-weight: 700; text-decoration: none;
 }
 a.button:hover { background: #ffcd57; }
+.pitch .try { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; max-width: none; font-size: 1.0625rem; }
+.try .button { background: #fff; color: var(--blue-deep); }
+.try a.button:hover { background: #e6ebf7; }
+.try span { flex: 1 1 18rem; max-width: 32rem; }
 .get { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 2.25rem; }
 .get .button { border: 2px solid var(--amber); }
 /* badge del Microsoft Store (104px) e pulsanti: stessa altezza riservata, cosi' la pagina non salta quando il badge arriva */

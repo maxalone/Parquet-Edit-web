@@ -56,6 +56,7 @@
   <div class="pitch">
     <h1><span>Open a Parquet file.</span> <span>Change a cell.</span> <span>Save.</span></h1>
     <p>Parquet Edit is an editor for Windows and Linux that opens Parquet files like a spreadsheet and keeps their types, schema and metadata.</p>
+    <p class="try"><a class="button" href="browser.html">Try it in the browser</a> <span>Nothing to install: check and fix a chat dataset, Parquet or JSONL, up to 100 MB.</span></p>
     <div class="get" id="download">
       <div class="win">
         <div class="pick">
@@ -66,24 +67,24 @@
         <p><strong>Version 1.6.0</strong> From the Microsoft Store, which keeps it up to date. Windows 10 version 2004 or later.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.6.0/ParquetEdit-1.6.0-x86_64.AppImage">Download for Linux</a></div>
-        <p><strong>Version 1.6.0</strong> 100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.7.0/ParquetEdit-1.7.0-x86_64.AppImage">Download for Linux</a></div>
+        <p><strong>Version 1.7.0</strong> 100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
         <details>
           <summary>How to start it on Linux</summary>
           <p>Open a terminal in the folder with the downloaded file:</p>
-          <pre><code>chmod +x ParquetEdit-1.6.0-x86_64.AppImage
-./ParquetEdit-1.6.0-x86_64.AppImage</code></pre>
+          <pre><code>chmod +x ParquetEdit-1.7.0-x86_64.AppImage
+./ParquetEdit-1.7.0-x86_64.AppImage</code></pre>
           <p>Then, in the Help tab, choose “Applications menu”: .parquet files will open with a double click.</p>
         </details>
       </div>
       <div class="code">
         <div class="pick"><a class="button" href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Extension for VS Code</a></div>
-        <p><strong>Version 0.3.0</strong> For VS Code on your computer, from the Visual Studio Marketplace. Check and fix chat datasets and embeddings, also on remote servers.</p>
+        <p><strong>Version 0.4.0</strong> For VS Code on your computer, from the Visual Studio Marketplace. Check and fix chat datasets and embeddings, also on remote servers.</p>
         <div class="pick"><a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Extension for code-server</a></div>
-        <p><strong>Version 0.3.0</strong> The same extension for VS Code in the browser, including Open OnDemand. From Open VSX.</p>
+        <p><strong>Version 0.4.0</strong> The same extension for VS Code in the browser, including Open OnDemand. From Open VSX.</p>
       </div>
     </div>
-    <p class="release"><a href="#whats-new">What’s new in app 1.6.0</a> <a href="#whats-new-extension">What’s new in extension 0.3.0</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
+    <p class="release"><a href="#whats-new">What’s new in app 1.7.0</a> <a href="#whats-new-extension">What’s new in extension 0.4.0</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Demo: editable table">
     <div class="app-top">
@@ -98,33 +99,34 @@
 
 <main>
   <section id="whats-new" class="news">
-    <h2>What’s new in app 1.6.0</h2>
-    <p class="lead">JSONL files now open, get fixed and save directly, without changing a comma outside your edits.</p>
+    <h2>What’s new in app 1.7.0</h2>
+    <p class="lead">One button runs every check. After saving, a report says what you found and what changed in the file.</p>
     <figure>
       <img src="../img/controllo-en.png" width="1440" height="810" loading="lazy" alt="Parquet Edit with the list of issues in a dataset at the bottom and the explanation of the selected one; on the right the conversation, with an email address highlighted">
       <figcaption>Click an issue to open the conversation where it needs fixing. The yellow box explains why it is a problem and how to fix it.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>JSONL as a document</h3>
+        <h3>Check everything</h3>
         <ul>
-          <li><strong>Save to the same file</strong> Only the values you edit change; the rows, fields and formatting of the rest stay identical.</li>
-          <li><strong>Safety copy</strong> The first save leaves a .bak copy of the file as it was when opened.</li>
+          <li><strong>One command</strong> Conversations, embeddings, keys, personal data and duplicate rows, on any file.</li>
+          <li><strong>Clear numbers</strong> See how many issues were found, fixed, deleted, ignored and how many are left.</li>
         </ul>
       </div>
       <div>
-        <h3>Invalid lines</h3>
+        <h3>A report to share</h3>
         <ul>
-          <li><strong>Nothing gets lost</strong> Lines that are cut off or badly written are no longer skipped: you see them in red, in the grid and in the list of issues.</li>
-          <li><strong>Fix them with a double-click</strong> The cursor goes to the error, explained in plain words.</li>
-          <li><strong>From JSONL to Parquet</strong> A Parquet file cannot hold them: the app asks before removing them.</li>
+          <li><strong>What changed</strong> The app reads the original file and the saved one again, and compares them.</li>
+          <li><strong>No data exposed</strong> The report does not show the values found and does not point to the rows with keys or personal data.</li>
+          <li><strong>HTML or JSON</strong> A page to read or a file for programs.</li>
         </ul>
       </div>
       <div>
-        <h3>Faster fixes</h3>
+        <h3>Wider checks</h3>
         <ul>
-          <li><strong>Suggested fix already filled in</strong> When there is only one solution you find it already written: check it and press OK.</li>
-          <li><strong>Full recovery</strong> After a crash the original lines of the JSONL file come back too.</li>
+          <li><strong>Every text column</strong> Keys and personal data are searched outside conversations too.</li>
+          <li><strong>Fewer false alarms</strong> Python code is no longer taken for an email address.</li>
+          <li><strong>Command line</strong> On Linux and from source, to check a file from a script.</li>
         </ul>
       </div>
     </div>
@@ -132,31 +134,32 @@
   </section>
 
   <section id="whats-new-extension" class="news">
-    <h2>What’s new in extension 0.3.0</h2>
-    <p class="lead">The extension for VS Code and code-server is developed in parallel with the app: it has its own versions and updates.</p>
+    <h2>What’s new in extension 0.4.0</h2>
+    <p class="lead">The extension for VS Code and code-server has the same checks and the same report as the app.</p>
     <figure>
       <img src="../img/plugin-en.png" width="2220" height="1140" loading="lazy" alt="The right-click menu on a .jsonl file in VS Code, with Check dataset (Parquet Edit) selected; next to it, the list of issues and the conversation">
       <figcaption>A Parquet file opens with a click. For a JSONL file, right-click and choose “Check dataset (Parquet Edit)”.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Duplicate rows</h3>
+        <h3>Check everything</h3>
         <ul>
-          <li><strong>Inside the same file</strong> Choose the columns and see which rows are repeated.</li>
-          <li><strong>Delete them together</strong> The first row of each group is kept. The deletion can be undone.</li>
+          <li><strong>One list</strong> All the checks, with the issues found and those left.</li>
+          <li><strong>Duplicate rows</strong> Listed among the issues, with no separate search.</li>
         </ul>
       </div>
       <div>
-        <h3>Clearer explanations</h3>
+        <h3>Create report</h3>
         <ul>
-          <li><strong>Issue guide</strong> It lists all the issues, with explanations and examples, as in the app.</li>
-          <li><strong>Invalid JSONL lines</strong> The error is explained in your language, with the position.</li>
+          <li><strong>Where you choose</strong> An HTML page or a JSON file, in the folder you pick.</li>
+          <li><strong>Made to share</strong> It says what changed, without the values found.</li>
         </ul>
       </div>
       <div>
-        <h3>Four languages</h3>
+        <h3>Wider checks</h3>
         <ul>
-          <li><strong>Spanish and Russian</strong> In addition to English and Italian.</li>
+          <li><strong>Every text column</strong> Keys and personal data are searched outside conversations too.</li>
+          <li><strong>Tool calls</strong> Those written in the text of the message are read too.</li>
         </ul>
       </div>
     </div>

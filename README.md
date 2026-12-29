@@ -18,6 +18,14 @@ App e plugin per VS Code hanno numerazioni e novità separate. Per una versione 
 
 I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.
 
+## Versione nel browser
+
+`browser.html` e `en/browser.html` fanno girare il motore del plugin nel browser, con Pyodide e PyArrow. Il file di chi visita non lascia il suo computer: la regola di sicurezza in testa alla pagina permette di contattare solo questo sito e, come immagine, Matomo. Lì non va aggiunto il codice standard di Matomo né altro codice esterno: visite e azioni le conta `browser/stats.js`, che invia solo parole fisse.
+
+In `browser/` sono scritti a mano `host.js`, `stats.js`, `worker.js`, `glue.py`, `page.css`, `LICENSES.txt` e gli esempi `example-*.jsonl`. Gli altri file li genera `tools/browser.py`, da rilanciare a ogni versione nuova del plugin, dopo `python vscode/build.py` nel repository dell'app; i nomi con la versione vanno aggiornati anche in `host.js`.
+
+Prove in locale: `python -m http.server`, poi http://localhost:8000/browser.html.
+
 Font: Schibsted Grotesk, licenza SIL OFL (`fonts/OFL.txt`).
 
-Statistiche: Matomo (sito 3) in tutte le pagine, senza cookie. Se cambia la configurazione, aggiornare `privacy.html` e `en/privacy.html`.
+Statistiche: Matomo (sito 3) in tutte le pagine, senza cookie; in `browser.html` con `browser/stats.js`. Se cambia la configurazione, aggiornare `privacy.html` e `en/privacy.html`.

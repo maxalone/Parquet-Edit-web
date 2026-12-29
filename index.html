@@ -56,6 +56,7 @@
   <div class="pitch">
     <h1><span>Apri il Parquet.</span> <span>Cambia una cella.</span> <span>Salva.</span></h1>
     <p>Parquet Edit è un editor per Windows e Linux che apre i file Parquet come un foglio di calcolo e ne conserva tipi, schema e metadati.</p>
+    <p class="try"><a class="button" href="browser.html">Provalo nel browser</a> <span>Senza installare niente: controlla e correggi un dataset di conversazioni, Parquet o JSONL, fino a 100 MB.</span></p>
     <div class="get" id="scarica">
       <div class="win">
         <div class="pick">
@@ -66,24 +67,24 @@
         <p><strong>Versione 1.6.0</strong> Dal Microsoft Store, che lo aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
       </div>
       <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.6.0/ParquetEdit-1.6.0-x86_64.AppImage">Scarica per Linux</a></div>
-        <p><strong>Versione 1.6.0</strong> AppImage da 100 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
+        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.7.0/ParquetEdit-1.7.0-x86_64.AppImage">Scarica per Linux</a></div>
+        <p><strong>Versione 1.7.0</strong> AppImage da 100 MB, senza installazione. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 o successivi, x86_64.</p>
         <details>
           <summary>Come avviarlo su Linux</summary>
           <p>Apri il terminale nella cartella del file scaricato:</p>
-          <pre><code>chmod +x ParquetEdit-1.6.0-x86_64.AppImage
-./ParquetEdit-1.6.0-x86_64.AppImage</code></pre>
+          <pre><code>chmod +x ParquetEdit-1.7.0-x86_64.AppImage
+./ParquetEdit-1.7.0-x86_64.AppImage</code></pre>
           <p>Poi, nella scheda «Aiuto», scegli «Menu delle applicazioni»: i file .parquet si apriranno con un doppio clic.</p>
         </details>
       </div>
       <div class="code">
         <div class="pick"><a class="button" href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Plugin per VS Code</a></div>
-        <p><strong>Versione 0.3.0</strong> Per VS Code sul tuo computer, dal Visual Studio Marketplace. Controlla e correggi i dataset di conversazioni e gli embedding, anche sui server remoti.</p>
+        <p><strong>Versione 0.4.0</strong> Per VS Code sul tuo computer, dal Visual Studio Marketplace. Controlla e correggi i dataset di conversazioni e gli embedding, anche sui server remoti.</p>
         <div class="pick"><a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Plugin per code-server</a></div>
-        <p><strong>Versione 0.3.0</strong> Lo stesso plugin per VS Code nel browser, anche da Open OnDemand. Da Open VSX.</p>
+        <p><strong>Versione 0.4.0</strong> Lo stesso plugin per VS Code nel browser, anche da Open OnDemand. Da Open VSX.</p>
       </div>
     </div>
-    <p class="release"><a href="#novita">Novità dell'app 1.6.0</a> <a href="#novita-plugin">Novità del plugin 0.3.0</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
+    <p class="release"><a href="#novita">Novità dell'app 1.7.0</a> <a href="#novita-plugin">Novità del plugin 0.4.0</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
   </div>
   <div class="app" role="group" aria-label="Dimostrazione: tabella modificabile">
     <div class="app-top">
@@ -98,33 +99,34 @@
 
 <main>
   <section id="novita" class="news">
-    <h2>Novità dell'app 1.6.0</h2>
-    <p class="lead">I file JSONL ora si aprono, si correggono e si salvano direttamente, senza cambiare una virgola fuori dalle tue modifiche.</p>
+    <h2>Novità dell'app 1.7.0</h2>
+    <p class="lead">Un solo pulsante fa tutti i controlli. Dopo il salvataggio, un report dice che cosa hai trovato e che cosa è cambiato nel file.</p>
     <figure>
       <img src="img/controllo.png" width="1440" height="810" loading="lazy" alt="Parquet Edit con l'elenco dei problemi di un dataset in basso e la spiegazione di quello scelto; a destra la conversazione, con un indirizzo email evidenziato">
       <figcaption>Un clic su un problema apre la conversazione nel punto da correggere. Il riquadro giallo spiega perché è un problema e come si corregge.</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>JSONL come documento</h3>
+        <h3>Controlla tutto</h3>
         <ul>
-          <li><strong>Salva nello stesso file</strong> Cambiano solo i valori che modifichi; righe, campi e formato del resto restano identici.</li>
-          <li><strong>Copia di sicurezza</strong> Il primo salvataggio lascia una copia .bak del file com'era all'apertura.</li>
+          <li><strong>Un comando solo</strong> Conversazioni, embedding, chiavi, dati personali e righe duplicate, su qualsiasi file.</li>
+          <li><strong>Numeri chiari</strong> Vedi quanti problemi hai trovato, corretto, eliminato, ignorato e quanti restano.</li>
         </ul>
       </div>
       <div>
-        <h3>Righe non valide</h3>
+        <h3>Report da condividere</h3>
         <ul>
-          <li><strong>Niente va perso</strong> Le righe interrotte o scritte male non vengono più saltate: le vedi in rosso, nella griglia e nell'elenco dei problemi.</li>
-          <li><strong>Un doppio clic per correggerle</strong> Il cursore va nel punto dell'errore, spiegato in italiano.</li>
-          <li><strong>Da JSONL a Parquet</strong> Un Parquet non può contenerle: l'app te lo chiede prima di toglierle.</li>
+          <li><strong>Che cosa è cambiato</strong> L'app rilegge il file di partenza e quello salvato, e li confronta.</li>
+          <li><strong>Niente dati esposti</strong> Il report non mostra i valori trovati e non indica le righe con chiavi o dati personali.</li>
+          <li><strong>HTML o JSON</strong> Una pagina da leggere o un file per i programmi.</li>
         </ul>
       </div>
       <div>
-        <h3>Correzioni più rapide</h3>
+        <h3>Controlli più estesi</h3>
         <ul>
-          <li><strong>Proposta già inserita</strong> Quando la soluzione è una sola la trovi già scritta: controlla e premi OK.</li>
-          <li><strong>Recupero completo</strong> Dopo un'interruzione tornano anche le righe originali del JSONL.</li>
+          <li><strong>Tutte le colonne di testo</strong> Chiavi e dati personali si cercano anche fuori dalle conversazioni.</li>
+          <li><strong>Meno falsi allarmi</strong> Il codice Python non è più preso per un indirizzo email.</li>
+          <li><strong>Riga di comando</strong> Su Linux e dai sorgenti, per controllare un file da uno script.</li>
         </ul>
       </div>
     </div>
@@ -132,31 +134,32 @@
   </section>
 
   <section id="novita-plugin" class="news">
-    <h2>Novità del plugin 0.3.0</h2>
-    <p class="lead">Il plugin per VS Code e code-server si sviluppa in parallelo all'app: ha versioni e aggiornamenti suoi.</p>
+    <h2>Novità del plugin 0.4.0</h2>
+    <p class="lead">Il plugin per VS Code e code-server ha gli stessi controlli e lo stesso report dell'app.</p>
     <figure>
       <img src="img/plugin.png" width="2220" height="1140" loading="lazy" alt="Il menu del tasto destro su un file .jsonl in VS Code, con Controlla dataset (Parquet Edit) selezionato; accanto, l'elenco dei problemi e la conversazione">
       <figcaption>Un file Parquet si apre con un clic. Per un JSONL usa il tasto destro e «Controlla dataset (Parquet Edit)».</figcaption>
     </figure>
     <div class="groups">
       <div>
-        <h3>Righe doppie</h3>
+        <h3>Controlla tutto</h3>
         <ul>
-          <li><strong>Nello stesso file</strong> Scegli le colonne e vedi quali righe si ripetono.</li>
-          <li><strong>Le elimini insieme</strong> Resta la prima di ogni gruppo. L'eliminazione si può annullare.</li>
+          <li><strong>Un elenco solo</strong> Tutti i controlli, con i problemi trovati e quelli rimasti.</li>
+          <li><strong>Righe duplicate</strong> Compaiono tra i problemi, senza cercarle a parte.</li>
         </ul>
       </div>
       <div>
-        <h3>Spiegazioni più chiare</h3>
+        <h3>Crea report</h3>
         <ul>
-          <li><strong>Guida ai problemi</strong> Li elenca tutti, con spiegazioni ed esempi, come nell'app.</li>
-          <li><strong>Righe JSONL non valide</strong> L'errore è spiegato nella tua lingua, con la posizione.</li>
+          <li><strong>Dove vuoi tu</strong> Una pagina HTML o un file JSON, nella cartella che scegli.</li>
+          <li><strong>Da condividere</strong> Dice che cosa è cambiato, senza i valori trovati.</li>
         </ul>
       </div>
       <div>
-        <h3>Quattro lingue</h3>
+        <h3>Controlli più estesi</h3>
         <ul>
-          <li><strong>Spagnolo e russo</strong> Si aggiungono a italiano e inglese.</li>
+          <li><strong>Tutte le colonne di testo</strong> Chiavi e dati personali si cercano anche fuori dalle conversazioni.</li>
+          <li><strong>Chiamate a strumenti</strong> Si leggono anche quelle scritte nel testo del messaggio.</li>
         </ul>
       </div>
     </div>

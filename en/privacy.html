@@ -38,11 +38,12 @@
 </div></header>
 <main class="text">
   <h1>Privacy policy</h1>
-  <p>Parquet Edit does not collect, transmit or share personal data. The files you open are processed only on your computer, including the conversation check, which also looks for keys and personal data.</p>
+  <p>Parquet Edit does not collect, transmit or share personal data. The files you open are processed only on your computer, including the checks, which look for keys and personal data in every text column.</p>
   <h2>What stays on your computer</h2>
   <p>The app stores the window position, the list of recent files, the last folder used and your preferences. If an error occurs, it writes a log in the temporary folder.</p>
   <p>While there are unsaved changes, from version 1.3.0 the app keeps a recovery copy of the data in a local folder of your user profile. It deletes the copy when you save or discard the changes. You can turn it off in the File tab.</p>
   <p>When saving, it creates a .bak copy next to the file. From version 1.5.1 it also does so when a JSONL export replaces a file. You can turn this off in the File tab.</p>
+  <p>The “Create report” command writes an HTML or JSON file in the folder you choose and sends it to no one. The report contains the file name, the column names, the number of issues found and solved, the numbers of some rows, and the size and SHA-256 hashes of the file before and after. It does not contain the values found and does not point to the rows that had keys or personal data. You decide whether to share it.</p>
   <h2>What is not in the app</h2>
   <p>No advertising, no telemetry, no tracking and no account.</p>
   <h2>Other services</h2>
@@ -50,17 +51,22 @@
   <h2>VS Code extension</h2>
   <p>The extension for VS Code and code-server collects no data, has no telemetry and does not connect to external services. It processes files on the computer where they are: with code-server, Open OnDemand or Remote-SSH, that is the server. The rows to check travel from the server to your screen over the VS Code connection.</p>
   <p>The extension reads the file you open and the one you choose for comparison. On the first save after each opening, it creates a .bak copy next to the file. If another program has changed the file in the meantime and you choose to overwrite it, the extension keeps that version in an .external.bak copy. These copies stay until you delete them. To find Python, it looks at the names of the environment folders, such as venvs or miniconda3 in your home folder, and at the list of conda environments; then it starts the Python it finds there.</p>
+  <p>In the extension too, “Create report” writes only the file you choose, with the same content described for the app, and sends it to no one.</p>
   <p>While there are unsaved changes, the extension keeps a recovery copy of the changed rows in the VS Code data folder, readable only by your user. It deletes the copy when you save or discard the changes. VS Code may also keep its own recovery copy, sometimes of the whole file. The language and the Python path stay in the VS Code settings, error messages in its log.</p>
   <p>The extension uses PyArrow and NumPy. If you install them with the suggested command or with the Ansible role, they are normally downloaded from PyPI, which receives the computer's IP address and technical data under <a href="https://policies.python.org/pypi.org/Privacy-Notice/">its own policy</a>. This does not happen if you use packages already downloaded or a Python that already includes them. The Ansible role collects no data about users.</p>
   <p>The extension is downloaded from GitHub or from the extension catalog of the program you use. VS Code uses <a href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Visual Studio Marketplace</a>, run by Microsoft; code-server normally uses <a href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Open VSX</a>, run by the Eclipse Foundation. When you search for, download or update an extension, the catalog receives your IP address and other technical data, under the policy of the <a href="https://www.eclipse.org/legal/privacy/">Eclipse Foundation</a> or <a href="https://privacy.microsoft.com/privacystatement">Microsoft</a>. VS Code normally checks for updates by itself; you can turn this off in its settings.</p>
   <p>From the catalogs the author sees overall statistics, such as the number of downloads, and not who installed the extension. If you write a review, your name or username is public along with the text. GitHub, VS Code and code-server also have their own policies.</p>
+  <h2>Browser version</h2>
+  <p>The page <a href="browser.html">Check a dataset in the browser</a> processes files inside the browser, on your computer: it does not send them to this website or to anyone else. The engine that runs the checks is downloaded from this website along with the page. Apart from this website, the page contacts only Matomo, described below.</p>
+  <p>The file you open, the one you choose for comparison and your fixes stay in the browser's memory while the page is open. If you close it they are lost, except the files you downloaded, which stay in your downloads folder. The page does not change the original file. Here too, “Create report” prepares a file with the same content described for the app, which you download to your computer.</p>
   <h2>This website</h2>
   <p>The website counts visits with Matomo, installed on a server in Microsoft Azure. Matomo receives the IP address, the page visited, the referring page, the links selected and technical data about the browser and device. This shows how many people visit the website and what they download. Matomo is set not to use cookies.</p>
+  <p>From the browser version Matomo receives the same data, except the links selected, and three signals: that a file was opened, that a corrected file was downloaded, that a report was downloaded. Each one says only whether it was a Parquet file, a JSONL file or the example. It does not receive the name, size or content of the file, nor the issues found.</p>
   <p>The Microsoft Store button on the home page is provided by Microsoft. When you open the page, your browser loads it from get.microsoft.com, which receives your IP address and technical data about the browser. If you select it, Microsoft also receives the name of this website. Microsoft handles this data under <a href="https://privacy.microsoft.com/privacystatement">its own policy</a>.</p>
   <p>The hosting provider may log technical data such as IP addresses to deliver and protect the service. If you choose a language from the menu, the choice is saved only in your browser. The values you type in the demo table stay in your browser.</p>
   <h2>Contact</h2>
   <p>Massimo Camplone, through <a href="https://tangram.page">tangram.page</a>.</p>
-  <p>Last updated: 28 December 2026</p>
+  <p>Last updated: 29 December 2026</p>
 </main>
 <footer><span>Created by <a href="https://tangram.page">Massimo Camplone</a></span><a href="./">Parquet Edit</a><a href="changelog.html">Changelog</a></footer>
 </body>
