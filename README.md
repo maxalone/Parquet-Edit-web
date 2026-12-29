@@ -16,7 +16,7 @@ App e plugin per VS Code hanno numerazioni e novità separate. Per una versione 
 
 L'estensione per JupyterLab ha una terza numerazione. Per una versione nuova, già pubblicata su PyPI, aggiornare in italiano e in inglese: il numero sotto il suo pulsante e la sua sezione in `index.html`, la sua parte in `changelog.html` e, se serve, `privacy.html`.
 
-`platform.js` evidenzia il pulsante del sistema di chi visita. Il pulsante per Windows è il badge ufficiale di Microsoft, caricato da get.microsoft.com; se non si carica resta il link normale allo Store.
+Il pulsante per Windows è il badge ufficiale di Microsoft, caricato da get.microsoft.com; se non si carica resta il link normale allo Store. `platform.js` ne conta i clic con Matomo.
 
 I numeri della sezione sullo spazio sono misurati importando i tre CSV pubblici con Parquet Edit 1.3.0 il 22 dicembre 2026 e salvandoli con Snappy.
 

@@ -32,14 +32,23 @@
 </div></header>
 <main>
   <div class="tool-head">
-    <div><h1>Controlla un dataset nel browser</h1><p>Apri un Parquet o un JSONL: trovi errori nelle conversazioni, chiavi e dati personali, li correggi e scarichi una copia. Non si installa niente e il file resta sul tuo computer.</p></div>
-    <div><button type="button" class="button" id="apri">Apri un tuo file</button><small>o trascinalo qui. Fino a 100 MB.</small></div>
+    <div><h1>Controlla un dataset nel browser</h1><p>Apri un Parquet o un JSONL: trovi errori nelle conversazioni, chiavi e dati personali, li correggi e scarichi una copia. Non si installa niente.</p></div>
   </div>
   <div class="engine"><span id="stato" role="status"></span><progress id="avanza" max="100" hidden aria-labelledby="stato"></progress><noscript>Per usare questa pagina serve JavaScript.</noscript></div>
   <div class="tool">
-    <div class="name"><strong id="nome"></strong><span id="esempio">Esempio con dati inventati</span></div>
+    <div class="name" id="barra" tabindex="-1"><strong id="nome">Nessun file aperto</strong><span id="esempio" hidden>Questo è un esempio: i dati sono inventati.</span><button type="button" id="altro" hidden></button></div>
     <div class="warn" id="avviso" role="alert" hidden>Il nome fa pensare a un file di una tabella Delta, Iceberg o Hudi. Da qui la cartella non si vede: se è così, non sostituire l'originale con la copia corretta, perché la tabella si rovinerebbe. Usa il motore della tabella.</div>
-    <div id="app" role="group" aria-label="Problemi del file e correzioni"></div>
+    <div id="app" role="group" aria-label="Problemi del file e correzioni" hidden></div>
+    <div id="vuoto">
+      <div class="invite">
+        <h2>Apri un Parquet o un JSONL</h2>
+        <p>Sceglilo dal computer o trascinalo qui. Fino a 100 MB.</p>
+        <div><button type="button" class="button" id="apri">Apri un tuo file</button><button type="button" class="button second" id="prova">Apri un file di esempio</button></div>
+        <p class="safe">Il file resta sul tuo computer: i controlli girano dentro il browser.</p>
+      </div>
+      <!-- l'interfaccia senza dati: la riempie host.js con i nomi veri di pulsanti e controlli -->
+      <div class="ghost" id="sagoma"></div>
+    </div>
   </div>
   <input type="file" id="scegli" accept=".parquet,.pq,.jsonl,.ndjson" hidden>
   <section>

@@ -1,12 +1,13 @@
 // Fa la parte di VS Code per view.js, l'interfaccia del plugin, e parla con il motore nel Web Worker.
-// Finche' il motore si carica, l'esempio si legge da risposte gia' pronte (example-*.json).
+// La pagina si apre senza dati. L'esempio si apre solo a richiesta e, finche' il motore si carica, risponde con testi gia' pronti (example-*.json).
 (() => {
   const LANG = document.documentElement.lang, IT = LANG === 'it', MB = 1e6, LIMIT = 100 * MB;
   const T = IT ? {
     save: 'Scarica il file corretto', saved: 'Nessuna modifica da scaricare', unsaved: 'Modifiche non ancora scaricate',
     making: 'Preparo il report…', report: n => `Report scaricato: «${n}».`, saveFirst: 'Prima scarica il file corretto: il report descrive quel file.',
-    loading: n => `Carico il motore: ${n}%. Intanto prova l'esempio qui sotto.`, starting: 'Avvio il motore…', ready: 'Motore pronto.',
-    lazy: 'Il motore pesa circa 17 MB: si scarica quando scegli un file o correggi l\'esempio.',
+    loading: n => `Carico il motore: ${n}%. Puoi già aprire un file.`, starting: 'Avvio il motore…', ready: 'Motore pronto.',
+    lazy: 'Il motore pesa circa 17 MB: si scarica quando apri un file o correggi l\'esempio.',
+    none: 'Nessun file aperto', yours: 'Apri un tuo file', other: 'Apri un altro file',
     waiting: n => `Apro «${n}» appena il motore è pronto.`, reading: n => `Leggo e controllo «${n}»…`, open: n => `File aperto: «${n}». L'originale non viene modificato.`,
     type: 'Serve un file .parquet, .pq, .jsonl o .ndjson.', suffix: '-corretto',
     size: n => `Il file pesa ${n} MB e qui il limite è 100 MB. Per i file più grandi usa l'app o il plugin per VS Code.`,
@@ -16,8 +17,9 @@
   } : {
     save: 'Download the fixed file', saved: 'No changes to download', unsaved: 'Changes not downloaded yet',
     making: 'Preparing the report…', report: n => `Report downloaded: “${n}”.`, saveFirst: 'Download the fixed file first: the report describes that file.',
-    loading: n => `Loading the engine: ${n}%. Meanwhile, try the example below.`, starting: 'Starting the engine…', ready: 'Engine ready.',
-    lazy: 'The engine is about 17 MB: it downloads when you choose a file or fix the example.',
+    loading: n => `Loading the engine: ${n}%. You can already open a file.`, starting: 'Starting the engine…', ready: 'Engine ready.',
+    lazy: 'The engine is about 17 MB: it downloads when you open a file or fix the example.',
+    none: 'No file open', yours: 'Open your file', other: 'Open another file',
     waiting: n => `“${n}” will open as soon as the engine is ready.`, reading: n => `Reading and checking “${n}”…`, open: n => `Open file: “${n}”. The original is not changed.`,
     type: 'A .parquet, .pq, .jsonl or .ndjson file is needed.', suffix: '-fixed',
     size: n => `The file is ${n} MB and the limit here is 100 MB. For larger files use the app or the VS Code extension.`,
@@ -60,7 +62,7 @@
     pending.clear();
     worker.terminate();
     engine = exampleOpen = null;
-    showExample();
+    showEmpty();
     say(T.crashed, true);
   }
   function start() {
@@ -91,11 +93,38 @@
   // ------------------------------------------------------------- file
 
   const strings = async () => ({ ...(await example).strings, save: T.save, saved: T.saved, unsaved: T.unsaved, save_first: T.saveFirst });
-  async function showExample() {
+  function show(what, name) {       // what: 'empty', 'example' o 'file'
+    $('nome').textContent = name;
+    $('esempio').hidden = what !== 'example';
+    $('barra').className = what === 'example' ? 'name sample' : 'name';
+    $('altro').hidden = what === 'empty';
+    $('altro').textContent = what === 'example' ? T.yours : T.other;
+    if (what !== 'file') $('avviso').hidden = true;
+    const hadFocus = $('vuoto').contains(document.activeElement);
+    $('vuoto').hidden = what !== 'empty';
+    $('app').hidden = what === 'empty';
+    if (hadFocus && what !== 'empty') $('barra').focus();     // il pulsante premuto non c'e' piu'
+  }
+  function showEmpty() {
     file = null; dirty = false; turn++;
-    $('nome').textContent = (await example).name;
-    $('esempio').hidden = false; $('avviso').hidden = true;
+    show('empty', T.none);
+  }
+  async function showExample() {
+    const e = await example;
+    file = null; dirty = false; turn++;
+    show('example', e.name);
     toView({ type: 'ready', strings: await strings(), autosave: false });
+    count('File aperto');
+  }
+  async function outline() {        // gli stessi pulsanti e controlli di view.js, spenti
+    const { strings: S, answers } = await example, node = (tag, className, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+    const row = (cls, ...kids) => { const e = node('div', cls); e.append(...kids); return e; };
+    const off = text => Object.assign(node('button', '', text), { type: 'button', disabled: true });
+    const { kinds } = answers[JSON.stringify(['state', { kind: '', limit: 300 }])];
+    $('sagoma').append(
+      row('tools', ...['audit', 'make_report', 'ignore', 'delete_row', 'compare', 'duplicates', 'guide'].map(k => off(S[k]))),
+      row('checks', row('check head', node('span', '', S.check), node('span', '', S.found), node('span', '', S.left)),
+        ...kinds.slice(1).map(([, name]) => row('check', node('span', '', name), node('span', '', '–'), node('span', '', '–')))));
   }
   function openExample() {      // lo stesso file dell'esempio, aperto davvero dal motore
     return exampleOpen = exampleOpen || (async () => {
@@ -110,7 +139,7 @@
     if (dirty && file && !confirm(T.leave)) return;
     const mine = ++turn;
     file = f; dirty = false; exampleOpen = null;
-    $('nome').textContent = f.name; $('esempio').hidden = true;
+    show('file', f.name);
     // il browser vede il file e non la cartella: il nome e' l'unico indizio
     $('avviso').hidden = !/[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}/i.test(f.name);
     toView({ type: 'loading' });
@@ -126,7 +155,7 @@
       toView({ type: 'ready', strings: await strings(), autosave: false });
     } catch (e) {
       if (mine !== turn) return;
-      await showExample();
+      showEmpty();
       if (engine) say(e.code === 'large' ? T.big : `${f.name}: ${e.message}`, true);
     }
   }
@@ -200,13 +229,14 @@
 
   example = text(`example-${LANG}.json`).then(JSON.parse);
   addEventListener('DOMContentLoaded', async () => {
-    $('apri').onclick = () => pick(f => f && open(f));
+    $('apri').onclick = $('altro').onclick = () => pick(f => f && open(f));
+    $('prova').onclick = () => showExample().catch(() => say(T.failed, true));
     const drag = on => document.body.classList.toggle('drag', on);
     addEventListener('dragover', e => { e.preventDefault(); drag(true); });
     addEventListener('dragleave', e => { if (!e.relatedTarget) drag(false); });
     addEventListener('drop', e => { e.preventDefault(); drag(false); const f = e.dataTransfer.files[0]; if (f) open(f); });
     addEventListener('beforeunload', e => { if (dirty && file) e.preventDefault(); });
-    showExample().catch(() => say(T.failed, true));
+    outline().catch(() => say(T.failed, true));
     if (navigator.connection && navigator.connection.saveData) say(T.lazy);
     else start().catch(() => { });
   });

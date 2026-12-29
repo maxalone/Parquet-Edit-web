@@ -1,19 +1,40 @@
 /* pagina della versione nel browser: usa style.css; i colori dell'interfaccia del plugin arrivano da qui */
-.tool-head { width: var(--page); margin: clamp(1.75rem, 4vw, 3rem) auto 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: end; }
+.tool-head { width: var(--page); margin: clamp(1.75rem, 4vw, 3rem) auto 0; }
 .tool-head h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; }
-.tool-head p { max-width: 40rem; margin-top: .9rem; color: var(--ink-soft); }
-.tool-head .button { border: 0; font: inherit; font-weight: 700; font-size: 1.125rem; cursor: pointer; white-space: nowrap; }
-.tool-head .button:hover { background: #ffcd57; }
-.tool-head small { display: block; margin-top: .5rem; color: var(--ink-soft); font-size: .95rem; }
+.tool-head p { max-width: 46rem; margin-top: .9rem; color: var(--ink-soft); }
 .engine { width: var(--page); min-height: 1.6rem; margin: 1.25rem auto .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-size: 1rem; }
 .engine progress { width: 9rem; height: .5rem; accent-color: var(--blue); }
 .engine .bad { color: var(--error); font-weight: 600; }
 .tool { width: min(84rem, 100% - 2.5rem); margin-inline: auto; border: 1px solid #b9c6e4; border-radius: 10px; overflow: hidden; }
-.tool > .name { display: flex; flex-wrap: wrap; gap: .1rem .75rem; padding: .55rem .9rem; background: #eef2fb; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.tool > .name { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; min-height: 3.1rem; padding: .45rem .9rem; background: #eef2fb; border-bottom: 1px solid var(--line); font-size: .95rem; }
 .tool > .name strong { font-weight: 600; overflow-wrap: anywhere; }
-.tool > .name span { color: var(--ink-soft); }
+.name button {
+  margin-left: auto; padding: .3rem .8rem; border: 1px solid #b9c6e4; border-radius: 5px; background: #fff; color: inherit;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.name button:hover { background: #e6ebf7; }
+/* l'esempio non deve sembrare un file di chi visita */
+.tool > .sample { background: var(--amber); border-color: transparent; }
+.sample span { font-weight: 600; }
+.sample button { border-color: var(--ink); }
+#vuoto { display: grid; grid-template-columns: minmax(18rem, 38%) 1fr; }
+.invite { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 1rem; padding: 2.5rem 1.25rem; border: 2px dashed #9fb2dd; border-radius: 8px; text-align: center; }
+.invite p { margin-top: .6rem; color: var(--ink-soft); }
+.invite div { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+.invite .button { border: 2px solid var(--amber); font: inherit; font-weight: 700; font-size: 1.125rem; cursor: pointer; }
+.invite .button:hover { background: #ffcd57; }
+.invite .second { border-color: #9fb2dd; background: #fff; }
+.invite .second:hover { background: #eef2fb; }
+.invite .safe { margin-top: 1.5rem; max-width: 26rem; }
+.ghost { grid-column: 1; grid-row: 1; padding: .6rem .9rem 1.1rem; border-right: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
+.ghost .tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ghost button { padding: .4rem .85rem; border: 0; border-radius: 3px; background: #f1f4fa; color: #69748a; font: inherit; }
+.ghost .checks { margin-top: .75rem; }
+.ghost .check { display: grid; grid-template-columns: 1fr 5rem 5rem; padding: .16rem .5rem; }
+.ghost .check span + span { text-align: right; }
+.ghost .head { font-weight: 600; border-bottom: 1px solid var(--line); }
 .tool > .warn { padding: .7rem .9rem; background: var(--edited); font-size: .95rem; }
-.drag .tool, .drag .tool-head .button { outline: 3px solid var(--amber); outline-offset: 2px; }
+.drag .tool { outline: 3px solid var(--amber); outline-offset: 2px; }
 [hidden] { display: none !important; }
 #app {
   --vscode-foreground: var(--ink); --vscode-font-size: 15px; --vscode-font-family: inherit; --vscode-editor-font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -28,7 +49,10 @@
 #app .bar select { display: none; }     /* la lingua e' quella della pagina */
 #app h2 { letter-spacing: 0; }
 @media (max-width: 44rem) {
-  .tool-head { grid-template-columns: 1fr; }
+  #vuoto { grid-template-columns: 1fr; }
+  .invite, .ghost { grid-column: 1; grid-row: auto; }
+  .invite { margin: .75rem; padding-block: 1.75rem; }
+  .ghost { border: 0; }
   .tool { width: calc(100% - 1rem); }
   /* sul telefono scorre la pagina; solo l'elenco ha un'altezza sua */
   #app { height: auto; }

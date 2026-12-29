@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parquet Edit, the Parquet file editor for Windows and Linux</title>
-<meta name="description" content="Open, edit and save Parquet files like a spreadsheet. Import CSV, check types, keep the schema. Free and open source, for Windows and Linux.">
+<title>Parquet Edit, find and fix errors in AI datasets</title>
+<meta name="description" content="Check AI chat datasets in Parquet and JSONL: find the errors, see why they matter and change only what you fix. Free and open source.">
 <link rel="canonical" href="https://parquetedit.tangram.page/en/">
 <link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/">
 <link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/">
@@ -19,10 +19,10 @@
 <meta name="theme-color" content="#2563eb">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Parquet Edit">
-<meta property="og:description" content="Open, edit and save Parquet files like a spreadsheet. Free and open source, for Windows and Linux.">
+<meta property="og:title" content="Parquet Edit, find the errors in your dataset and fix them">
+<meta property="og:description" content="Check AI chat datasets in Parquet and JSONL: find the errors, see why they matter and change only what you fix. Free and open source.">
 <meta property="og:url" content="https://parquetedit.tangram.page/en/">
-<meta property="og:image" content="https://parquetedit.tangram.page/img/parquet-edit-en.png">
+<meta property="og:image" content="https://parquetedit.tangram.page/img/controllo-en.png">
 <!-- Matomo -->
 <script>
   var _paq = window._paq = window._paq || [];
@@ -54,49 +54,52 @@
     </nav>
   </div>
   <div class="pitch">
-    <h1><span>Open a Parquet file.</span> <span>Change a cell.</span> <span>Save.</span></h1>
-    <p>Parquet Edit is an editor for Windows and Linux that opens Parquet files like a spreadsheet and keeps their types, schema and metadata.</p>
-    <p class="try"><a class="button" href="browser.html">Try it in the browser</a> <span>Nothing to install: check and fix a chat dataset, Parquet or JSONL, up to 100 MB.</span></p>
+    <h1><span>Find the errors in your dataset.</span> <span>Fix them.</span> <span>Save.</span></h1>
+    <p>Parquet Edit checks AI chat datasets in Parquet and JSONL. It explains each issue and changes only what you fix. In your browser, on Windows and Linux, in VS Code and in JupyterLab.</p>
+    <p class="also">It is also an editor: it opens Parquet files like a spreadsheet and keeps their types, schema and metadata.</p>
+    <p class="try"><a class="button" href="browser.html">Try it in the browser</a> <span>Nothing to install, with files up to 100 MB. The file stays on your computer.</span></p>
     <div class="get" id="download">
-      <div class="win">
-        <div class="pick">
+      <h2>Or install it</h2>
+      <ul>
+        <li>
           <ms-store-badge productid="9n03n290fcqt" productname="Parquet Edit" window-mode="full" theme="auto" size="large" language="en" animation="on">
             <a class="button" href="https://apps.microsoft.com/detail/9N03N290FCQT">Download for Windows</a>
           </ms-store-badge>
-        </div>
-        <p><strong>Version 1.7.0</strong> From the Microsoft Store, which keeps it up to date. Windows 10 version 2004 or later.</p>
-      </div>
-      <div class="lin">
-        <div class="pick"><a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.7.0/ParquetEdit-1.7.0-x86_64.AppImage">Download for Linux</a></div>
-        <p><strong>Version 1.7.0</strong> 100 MB AppImage, no installation. Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later, x86_64.</p>
+          <p><strong>Version 1.7.0</strong> From the Microsoft Store, which keeps it up to date. Windows 10 version 2004 or later.</p>
+        </li>
+        <li>
+          <a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.7.0/ParquetEdit-1.7.0-x86_64.AppImage">Download for Linux</a>
+          <p><strong>Version 1.7.0</strong> 100 MB AppImage, for x86_64 systems.</p>
+        </li>
+        <li>
+          <a class="button" href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Extension for VS&nbsp;Code</a>
+          <p><strong>Version 0.4.0</strong> On your computer and on remote servers.</p>
+        </li>
+        <li>
+          <a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Extension for <span>code-server</span></a>
+          <p><strong>Version 0.4.0</strong> VS Code in the browser, including Open OnDemand.</p>
+        </li>
+        <li>
+          <a class="button" href="https://pypi.org/project/parquet-edit-jupyterlab/">Extension for JupyterLab</a>
+          <p><strong>Version 0.4.1</strong> For JupyterLab 4, on Linux.</p>
+        </li>
+      </ul>
+      <div class="how">
         <details>
           <summary>How to start it on Linux</summary>
-          <p>Open a terminal in the folder with the downloaded file:</p>
+          <p>It works on Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or later. Open a terminal in the folder with the downloaded file:</p>
           <pre><code>chmod +x ParquetEdit-1.7.0-x86_64.AppImage
 ./ParquetEdit-1.7.0-x86_64.AppImage</code></pre>
           <p>Then, in the Help tab, choose “Applications menu”: .parquet files will open with a double click.</p>
         </details>
-      </div>
-      <div class="code">
-        <div class="pick"><a class="button" href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Extension for VS Code</a></div>
-        <p><strong>Version 0.4.0</strong> For VS Code on your computer, from the Visual Studio Marketplace. Check and fix chat datasets and embeddings, also on remote servers.</p>
-        <div class="pick"><a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Extension for code-server</a></div>
-        <p><strong>Version 0.4.0</strong> The same extension for VS Code in the browser, including Open OnDemand. From Open VSX.</p>
-        <div class="pick"><a class="button" href="https://pypi.org/project/parquet-edit-jupyterlab/">Extension for JupyterLab</a></div>
-        <p><strong>Version 0.4.1</strong> The same checks inside JupyterLab 4, on Linux. From PyPI, with pip:</p>
-        <pre><code>pip install parquet-edit-jupyterlab</code></pre>
+        <details>
+          <summary>How to install it in JupyterLab</summary>
+          <p>In the JupyterLab environment, then restart it:</p>
+          <pre><code>pip install parquet-edit-jupyterlab</code></pre>
+        </details>
       </div>
     </div>
     <p class="release"><a href="#whats-new">What’s new in app 1.7.0</a> <a href="#whats-new-extension">What’s new in extension 0.4.0</a> <a href="#whats-new-jupyterlab">Extension 0.4.1 for JupyterLab</a> There is no Mac package yet. <a href="https://github.com/maxalone/Parquet-Edit">The code is on GitHub</a>.</p>
-  </div>
-  <div class="app" role="group" aria-label="Demo: editable table">
-    <div class="app-top">
-      <strong id="file">orders.parquet</strong>
-      <button type="button" id="undo" disabled>Undo</button>
-      <button type="button" id="save" disabled>Save</button>
-    </div>
-    <div class="scroll"><table class="grid" id="grid"></table></div>
-    <div class="status" id="status" role="status">Try it: click a cell and type. In the “date” column try 12/31/2026, then try 03/04/2026.</div>
   </div>
 </header>
 
@@ -266,6 +269,5 @@
   <a href="privacy.html">Privacy</a>
   <a href="https://github.com/maxalone/Parquet-Edit/issues">Support</a>
 </footer>
-<script src="../demo.js"></script>
 </body>
 </html>

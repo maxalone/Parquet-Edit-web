@@ -32,14 +32,23 @@
 </div></header>
 <main>
   <div class="tool-head">
-    <div><h1>Check a dataset in the browser</h1><p>Open a Parquet or JSONL file: find errors in the conversations, keys and personal data, fix them and download a copy. There is nothing to install and the file stays on your computer.</p></div>
-    <div><button type="button" class="button" id="apri">Open your file</button><small>or drop it here. Up to 100 MB.</small></div>
+    <div><h1>Check a dataset in the browser</h1><p>Open a Parquet or JSONL file: find errors in the conversations, keys and personal data, fix them and download a copy. There is nothing to install.</p></div>
   </div>
   <div class="engine"><span id="stato" role="status"></span><progress id="avanza" max="100" hidden aria-labelledby="stato"></progress><noscript>This page needs JavaScript.</noscript></div>
   <div class="tool">
-    <div class="name"><strong id="nome"></strong><span id="esempio">Example with made-up data</span></div>
+    <div class="name" id="barra" tabindex="-1"><strong id="nome">No file open</strong><span id="esempio" hidden>This is an example: the data is made up.</span><button type="button" id="altro" hidden></button></div>
     <div class="warn" id="avviso" role="alert" hidden>The name suggests a file from a Delta, Iceberg or Hudi table. The folder cannot be seen from here: if so, do not replace the original with the corrected copy, because that would damage the table. Use the table's engine.</div>
-    <div id="app" role="group" aria-label="Issues in the file and fixes"></div>
+    <div id="app" role="group" aria-label="Issues in the file and fixes" hidden></div>
+    <div id="vuoto">
+      <div class="invite">
+        <h2>Open a Parquet or JSONL file</h2>
+        <p>Choose it from your computer or drop it here. Up to 100 MB.</p>
+        <div><button type="button" class="button" id="apri">Open your file</button><button type="button" class="button second" id="prova">Open an example file</button></div>
+        <p class="safe">The file stays on your computer: the checks run inside the browser.</p>
+      </div>
+      <!-- l'interfaccia senza dati: la riempie host.js con i nomi veri di pulsanti e controlli -->
+      <div class="ghost" id="sagoma"></div>
+    </div>
   </div>
   <input type="file" id="scegli" accept=".parquet,.pq,.jsonl,.ndjson" hidden>
   <section>
