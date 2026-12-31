@@ -27,6 +27,7 @@
     leave: 'Changes you have not downloaded will be lost. Open another file?', crashed: 'The engine stopped, perhaps because memory ran out. Your file was not touched.',
     failed: 'The engine did not load. Check the connection and reload the page; an up-to-date browser is needed.',
   };
+  Object.assign(T, window.LABELS);         // lo Space su Hugging Face (space/) cambia qualche scritta
   const $ = id => document.getElementById(id), root = document.currentScript.dataset.root;
   const pending = new Map();
   let worker, engine, example, exampleOpen, seq = 0, file = null, dirty = false, turn = 0, downloads, reporting = false;
@@ -104,6 +105,7 @@
     $('vuoto').hidden = what !== 'empty';
     $('app').hidden = what === 'empty';
     if (hadFocus && what !== 'empty') $('barra').focus();     // il pulsante premuto non c'e' piu'
+    if (window.fileShown) window.fileShown(what);
   }
   function showEmpty() {
     file = null; dirty = false; turn++;
@@ -166,6 +168,8 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
+  // per lo Space: apre un file arrivato da Hugging Face; close() chiede conferma se ci sono correzioni non scaricate
+  window.checker = { open, close: () => (!dirty || !file || confirm(T.leave)) && (showEmpty(), say(engine ? '' : T.lazy), true) };
   async function report() {
     if (!file) await openExample();
     say(T.making);

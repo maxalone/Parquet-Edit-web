@@ -1,0 +1,40 @@
+/* lo Space su Hugging Face: si aggiunge a style.css, browser/view.css e browser/page.css */
+html[lang=it] x-t[lang=en], html[lang=en] x-t[lang=it] { display: none; }
+.source { width: min(84rem, 100% - 2.5rem); margin: 1.5rem auto 0; padding: 1.1rem 1.25rem 1.25rem; border: 1px solid #b9c6e4; border-radius: 10px; background: #eef2fb; }
+.source form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.source label { flex: 1 1 20rem; font-weight: 700; }
+.source input { display: block; width: 100%; margin-top: .35rem; padding: .7rem .85rem; border: 1px solid #8a9bc4; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
+.source form .button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.source form .button:hover { background: #ffcd57; }
+.source .limit { margin-top: .6rem; font-size: .95rem; color: var(--ink-soft); }
+.source .now { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+.source .now > :not([hidden]) { margin-top: .75rem; }
+#hf-stato:empty { display: none; }
+#hf-stato { overflow-wrap: anywhere; }
+#hf-stato.bad { color: var(--error); font-weight: 600; }
+.source progress { width: 9rem; height: .5rem; accent-color: var(--blue); }
+.source .plain { padding: .3rem .8rem; border: 1px solid #9fb2dd; border-radius: 5px; background: #fff; color: inherit; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.source .plain:hover { background: #e6ebf7; }
+#hf-set { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #c8d3ec; }
+#hf-set .top { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+#hf-set .top a { font-weight: 700; overflow-wrap: anywhere; }
+#hf-set .top button { margin-left: auto; }
+#hf-file { max-height: 17rem; margin: .8rem 0 0; padding: 0; overflow: auto; list-style: none; border: 1px solid #c8d3ec; border-radius: 6px; background: #fff; }
+#hf-file li { display: grid; grid-template-columns: 1fr 6rem 9.5rem; align-items: center; gap: .25rem 1rem; padding: .4rem .5rem .4rem .85rem; }
+#hf-file li + li { border-top: 1px solid var(--line); }
+#hf-file .on { background: #dbe6fd; }
+#hf-file span { overflow-wrap: anywhere; }
+#hf-file span + span { text-align: right; }
+#hf-file em { font-style: normal; font-size: .9rem; color: var(--ink-soft); line-height: 1.3; }
+#hf-file strong { text-align: center; }
+#hf-file button { padding: .3rem .8rem; border: 0; border-radius: 5px; background: var(--blue); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#hf-file button:hover { background: var(--blue-deep); }
+#hf-lingua { margin-left: auto; padding: .3rem .8rem; border: 1px solid rgb(255 255 255 / .7); border-radius: 5px; background: none; color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+#hf-lingua:hover { background: rgb(255 255 255 / .16); }
+#attrezzo { scroll-margin-top: 1rem; }
+@media (max-width: 44rem) {
+  .source { width: calc(100% - 1rem); padding-inline: .85rem; }
+  #hf-file li { grid-template-columns: 1fr auto; }
+  #hf-file li span:first-child { grid-column: 1 / -1; }
+  #hf-file span + span { text-align: left; }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- qui si aprono i file di chi visita: nessun codice di altri e nessun contatore di visite. Si contatta solo Hugging Face, per elencare e scaricare i file pubblici -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Check a Hugging Face dataset, Parquet Edit</title>
+<meta name="description" content="Open a public Hugging Face dataset, find the problems in its Parquet and JSONL files, fix them and download a copy. Nothing to install.">
+<!-- solo per la copia dei sorgenti sul sito: tools/space.py lo toglie -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="browser/view.css">
+<link rel="stylesheet" href="browser/page.css">
+<link rel="stylesheet" href="hf.css">
+</head>
+<body>
+<script src="hf.js" data-space="https://huggingface.co/spaces/MaxAlone/parquet-edit"></script>
+<header class="plain-bar"><div class="bar">
+  <img src="img/icon.png" alt="" width="36" height="36">
+  <a href="https://parquetedit.tangram.page/" target="_blank" rel="noopener">Parquet Edit</a>
+  <button type="button" id="hf-lingua"><x-t lang="it">English</x-t><x-t lang="en">Italiano</x-t></button>
+</div></header>
+<main>
+  <div class="tool-head">
+    <h1><x-t lang="it">Controlla un dataset di Hugging Face</x-t><x-t lang="en">Check a Hugging Face dataset</x-t></h1>
+    <p><x-t lang="it">Scegli un file di un dataset pubblico: trovi errori nelle conversazioni, chiavi e dati personali, li correggi e scarichi una copia. Non si installa niente.</x-t><x-t lang="en">Choose a file from a public dataset: find errors in conversations, keys and personal data, fix them and download a copy. Nothing to install.</x-t></p>
+  </div>
+  <div class="source">
+    <form id="hf-form">
+      <label><x-t lang="it">Nome o link del dataset</x-t><x-t lang="en">Dataset name or link</x-t><input id="hf-testo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <button class="button"><x-t lang="it">Mostra i file</x-t><x-t lang="en">Show the files</x-t></button>
+    </form>
+    <p class="limit"><x-t lang="it">Si aprono i Parquet e i JSONL fino a 100 MB ciascuno.</x-t><x-t lang="en">Opens Parquet and JSONL files up to 100 MB each.</x-t></p>
+    <div class="now"><button type="button" class="plain" id="hf-annulla" hidden><x-t lang="it">Annulla</x-t><x-t lang="en">Cancel</x-t></button><span id="hf-stato" role="status"></span><progress id="hf-avanza" max="100" hidden aria-labelledby="hf-stato"></progress></div>
+    <div id="hf-set" hidden>
+      <div class="top"><a id="hf-nome" target="_blank" rel="noopener"></a><span id="hf-conto"></span><button type="button" class="plain" id="hf-link"></button></div>
+      <ul id="hf-file" tabindex="-1"></ul>
+    </div>
+  </div>
+  <div class="engine"><span id="stato" role="status"></span><progress id="avanza" max="100" hidden aria-labelledby="stato"></progress><noscript>This page needs JavaScript.</noscript></div>
+  <div class="tool" id="attrezzo">
+    <div class="name" id="barra" tabindex="-1"><strong id="nome"><x-t lang="it">Nessun file aperto</x-t><x-t lang="en">No file open</x-t></strong><span id="esempio" hidden><x-t lang="it">Questo è un esempio: i dati sono inventati.</x-t><x-t lang="en">This is an example: the data is made up.</x-t></span><button type="button" id="altro" hidden></button></div>
+    <div class="warn" id="avviso" role="alert" hidden><x-t lang="it">Il nome fa pensare a un file di una tabella Delta, Iceberg o Hudi. Da qui la cartella non si vede: se è così, non sostituire l'originale con la copia corretta, perché la tabella si rovinerebbe. Usa il motore della tabella.</x-t><x-t lang="en">The name looks like a file from a Delta, Iceberg or Hudi table. The folder cannot be seen from here: if so, do not replace the original with the fixed copy, because it would damage the table. Use the table's own engine.</x-t></div>
+    <div id="app" role="group" aria-label="Parquet Edit" hidden></div>
+    <div id="vuoto">
+      <div class="invite">
+        <h2><x-t lang="it">Oppure apri un file tuo</x-t><x-t lang="en">Or open your own file</x-t></h2>
+        <p><x-t lang="it">Un Parquet o un JSONL, scelto dal computer o trascinato qui.</x-t><x-t lang="en">A Parquet or JSONL file, chosen from your computer or dropped here.</x-t></p>
+        <div><button type="button" class="button second" id="apri"><x-t lang="it">Apri un file dal computer</x-t><x-t lang="en">Open a file from your computer</x-t></button><button type="button" class="button second" id="prova"><x-t lang="it">Apri un file di esempio</x-t><x-t lang="en">Open an example file</x-t></button></div>
+        <p class="safe"><x-t lang="it">I tuoi file restano sul tuo computer: i controlli girano dentro il browser.</x-t><x-t lang="en">Your files stay on your computer: the checks run inside the browser.</x-t></p>
+      </div>
+      <div class="ghost" id="sagoma"></div>
+    </div>
+  </div>
+  <input type="file" id="scegli" accept=".parquet,.pq,.jsonl,.ndjson" hidden>
+  <section>
+    <h2><x-t lang="it">Come funziona</x-t><x-t lang="en">How it works</x-t></h2>
+    <dl class="facts">
+      <div><dt><x-t lang="it">Da dove arriva il file</x-t><x-t lang="en">Where the file comes from</x-t></dt><dd><x-t lang="it">Da Hugging Face al tuo browser, senza passare da altri. Hugging Face vede quale file scarichi, come per ogni download. I problemi trovati e le tue correzioni non vengono inviati a nessuno.</x-t><x-t lang="en">From Hugging Face to your browser, through nobody else. Hugging Face sees which file you download, as with any download. The problems found and your fixes are not sent to anyone.</x-t></dd></div>
+      <div><dt><x-t lang="it">Il dataset online non cambia</x-t><x-t lang="en">The online dataset does not change</x-t></dt><dd><x-t lang="it">Scarichi una copia con le tue correzioni. In un JSONL le righe che non tocchi restano identiche. Se chiudi la pagina prima di scaricarla, le correzioni vanno perse.</x-t><x-t lang="en">You download a copy with your fixes. In a JSONL file the rows you do not touch stay identical. If you close the page before downloading it, your fixes are lost.</x-t></dd></div>
+      <div><dt><x-t lang="it">Che cosa controlla</x-t><x-t lang="en">What it checks</x-t></dt><dd><x-t lang="it">Ruoli sbagliati, messaggi vuoti, risposte mancanti, righe JSONL non valide, chiamate a strumenti incomplete, possibili chiavi e dati personali in ogni colonna di testo, righe doppie, embedding anomali.</x-t><x-t lang="en">Wrong roles, empty messages, missing answers, invalid JSONL rows, incomplete tool calls, possible keys and personal data in every text column, duplicate rows, anomalous embeddings.</x-t></dd></div>
+      <div><dt><x-t lang="it">Un link da condividere</x-t><x-t lang="en">A link to share</x-t></dt><dd><x-t lang="it">Chi lo apre vede lo stesso dataset o lo stesso file, controllato nel suo browser. Le tue correzioni non sono nel link.</x-t><x-t lang="en">Whoever opens it sees the same dataset or file, checked in their own browser. Your fixes are not in the link.</x-t></dd></div>
+      <div><dt><x-t lang="it">Quando serve l'app</x-t><x-t lang="en">When you need the app</x-t></dt><dd><x-t lang="it">Per i file oltre 100 MB, per modificare qualsiasi cella e per importare i CSV c'è <a href="https://parquetedit.tangram.page/#scarica" target="_blank" rel="noopener">Parquet Edit per Windows e Linux</a>. Dove lavori già con i file ci sono il <a href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks" target="_blank" rel="noopener">plugin per VS Code</a> e l'<a href="https://pypi.org/project/parquet-edit-jupyterlab/" target="_blank" rel="noopener">estensione per JupyterLab</a>.</x-t><x-t lang="en">For files over 100 MB, to edit any cell and to import CSV files there is <a href="https://parquetedit.tangram.page/en/#download" target="_blank" rel="noopener">Parquet Edit for Windows and Linux</a>. Where you already work with your files there are the <a href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks" target="_blank" rel="noopener">VS Code extension</a> and the <a href="https://pypi.org/project/parquet-edit-jupyterlab/" target="_blank" rel="noopener">JupyterLab extension</a>.</x-t></dd></div>
+    </dl>
+  </section>
+</main>
+<footer><span><x-t lang="it">Creato da</x-t><x-t lang="en">Made by</x-t> <a href="https://tangram.page" target="_blank" rel="noopener">Massimo Camplone</a></span><x-t lang="it"><a href="https://parquetedit.tangram.page/privacy.html" target="_blank" rel="noopener">Privacy</a></x-t><x-t lang="en"><a href="https://parquetedit.tangram.page/en/privacy.html" target="_blank" rel="noopener">Privacy</a></x-t><a href="browser/LICENSES.txt" target="_blank" rel="noopener"><x-t lang="it">Licenze</x-t><x-t lang="en">Licences</x-t></a><a href="https://github.com/maxalone/Parquet-Edit/issues" target="_blank" rel="noopener"><x-t lang="it">Assistenza</x-t><x-t lang="en">Support</x-t></a></footer>
+<script src="browser/host.js" data-root="browser/"></script>
+<script src="browser/view.js"></script>
+</body>
+</html>
