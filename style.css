@@ -76,6 +76,8 @@ a.button:hover { background: #ffcd57; }
 /* il badge del Microsoft Store arriva dopo: lo spazio e' gia' riservato, cosi' la pagina non salta */
 .get ms-store-badge { display: flex; align-items: center; margin-top: auto; min-height: 3.25rem; }
 .get ms-store-badge .button { flex: 1; }
+/* senza questa misura il badge e' alto 104 px ed esce dalla scheda: cosi' e' alto come gli altri pulsanti */
+.get ms-store-badge::part(img) { width: auto; height: 3.25rem; max-width: 100%; }
 .how { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: 1.75rem; }
 .how details[open] { flex: 0 1 34rem; min-width: 0; }
 .get summary { width: fit-content; cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
