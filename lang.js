@@ -5,7 +5,7 @@
   try { choice = localStorage.getItem(key); } catch { /* archivio non disponibile */ }
   const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
   const want = choice || (/^it\b/i.test(first) ? "it" : "en");
-  const bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);
+  const bot = /bot|google-inspectiontool|googleother|crawl|spider|slurp|preview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);
   // solo dalle pagine italiane (l'indirizzo principale): un link esplicito a /en/ resta in inglese
   if (page === "it" && want === "en" && !bot) {
     const file = location.pathname.split("/").pop();
