@@ -52,27 +52,36 @@ a.button:hover { background: #ffcd57; }
 .pitch .try { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; max-width: none; margin-top: 2rem; font-size: 1.0625rem; }
 .try .button { padding: 1.05rem 1.9rem; font-size: 1.25rem; }
 .try span { flex: 1 1 18rem; max-width: 25rem; }
-/* i modi di installarlo: cinque colonne uguali; il giallo resta al pulsante principale */
-.get { margin-top: clamp(2.5rem, 5vw, 3.75rem); padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .4); }
-.get h2 { font-size: 1.25rem; letter-spacing: -.01em; }
-.get ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
-.get .button {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: .3em; width: 100%; min-height: 3.6rem; padding: .4rem .6rem;
-  border: 2px solid #fff; background: transparent; color: #fff; line-height: 1.2; text-align: center;
+/* a destra del titolo, il prodotto vero: ritaglio della schermata del plugin */
+.shot { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 1rem 2.25rem rgb(10 25 70 / .4); }
+@media (min-width: 64.01rem) {
+  .pitch { --h1: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 3.5rem; align-items: start; }
+  .pitch h1 { grid-column: 1 / -1; }
+  .pitch > p { grid-column: 1; }
+  .shot { grid-column: 2; grid-row: 2 / span 3; margin-top: calc(-2 * var(--h1) + 1.25rem); }
 }
-.get .button span { white-space: nowrap; }
-.get a.button:hover { background: rgb(255 255 255 / .16); }
+@media (max-width: 64rem) { .shot { max-width: 40rem; margin-top: 2.25rem; } }
+
+/* dove usarlo: loghi ufficiali dove il proprietario lo permette, altrimenti un'icona nostra */
+.get ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.get li { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; }
+.logo { display: flex; align-items: center; height: 4rem; }
+.logo img { display: block; width: auto; height: 100%; }
+.logo svg { width: 3.25rem; height: 3.25rem; fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.get h3 { margin: 1rem 0 0; font-size: 1.35rem; letter-spacing: -.015em; }
+.get li p { margin: .35rem 0 1.25rem; color: var(--ink-soft); }
+.get li strong { display: block; color: var(--ink); }
+.get .button { margin-top: auto; padding: .7rem 1rem; border: 2px solid var(--blue); background: #fff; color: var(--blue-deep); text-align: center; }
+.get a.button:hover { background: #eef2fb; }
 /* il badge del Microsoft Store arriva dopo: lo spazio e' gia' riservato, cosi' la pagina non salta */
-.get ms-store-badge { display: flex; align-items: center; width: 100%; min-height: 3.6rem; }
-.get ms-store-badge::part(img) { width: 100%; height: auto; }
-.get p { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
-.get p strong { display: block; }
-.how { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: 1.5rem; }
+.get ms-store-badge { display: flex; align-items: center; margin-top: auto; min-height: 3.25rem; }
+.get ms-store-badge .button { flex: 1; }
+.how { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: 1.75rem; }
 .how details[open] { flex: 0 1 34rem; min-width: 0; }
 .get summary { width: fit-content; cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
-.get pre { margin: .75rem 0 0; padding: .75rem .9rem; overflow-x: auto; border-radius: 6px; background: var(--ink); font-size: .875rem; line-height: 1.5; }
-.pitch .release { max-width: none; margin-top: 2rem; font-size: 1.0625rem; }
-.release a { color: #fff; font-weight: 500; }
+.get details p { margin-top: .75rem; }
+.get pre { margin: .75rem 0 0; padding: .75rem .9rem; overflow-x: auto; border-radius: 6px; background: var(--ink); color: #fff; font-size: .875rem; line-height: 1.5; }
+.release { margin-top: 1.5rem; }
 .release a[href^="#"] { font-weight: 700; margin-right: .75rem; }
 
 main > section { width: var(--page); margin-inline: auto; padding-top: clamp(4rem, 9vw, 7rem); }
@@ -105,6 +114,7 @@ figcaption { margin-top: .75rem; font-size: .95rem; color: var(--ink-soft); }
 .two p { margin-top: 1rem; max-width: 32rem; }
 footer { width: var(--page); margin: clamp(4rem, 9vw, 7rem) auto 0; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .95rem; }
 footer span { margin-right: auto; }
+footer p { flex-basis: 100%; max-width: 52rem; margin-top: .75rem; font-size: .875rem; color: var(--ink-soft); }
 
 /* pagine di testo (privacy, changelog) */
 .plain-bar { background: var(--blue); }
@@ -123,14 +133,13 @@ footer span { margin-right: auto; }
 .text li { margin-top: .35rem; }
 
 @media (max-width: 64rem) {
-  .get ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .get ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 44rem) {
   .facts div, .two, .get ul, .groups { grid-template-columns: 1fr; }
   .bar nav { gap: 1rem; }
   .bar nav a[href^="#"] { display: none; }
   .bar > span { white-space: nowrap; }
-  .get .button, .get ms-store-badge { max-width: 20rem; }
   .release a[href^="#"] { display: block; width: fit-content; margin-bottom: .4rem; }
   .sizes thead { position: absolute; clip-path: inset(50%); }
   .sizes tr { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; padding-block: 1rem; border-top: 1px solid var(--line); }

@@ -55,36 +55,57 @@
   </div>
   <div class="pitch">
     <h1><span>Trova gli errori nel dataset.</span> <span>Correggili.</span> <span>Salva.</span></h1>
-    <p>Parquet Edit controlla i dataset di conversazioni per l'AI, in Parquet e JSONL. Spiega ogni problema e cambia solo ciò che correggi. Nel browser, su Windows e Linux, in VS Code e in JupyterLab.</p>
+    <p>Parquet Edit controlla i dataset di conversazioni per l'AI, in Parquet e JSONL. Spiega ogni problema e cambia solo ciò che correggi. Nel browser, su Windows e Linux, in Visual Studio Code e in JupyterLab.</p>
     <p class="also">È anche un editor: apre i file Parquet come un foglio di calcolo e ne conserva tipi, schema e metadati.</p>
     <p class="try"><a class="button" href="browser.html">Provalo nel browser</a> <span>Senza installare niente, con file fino a 100 MB. Il file resta sul tuo computer.</span></p>
-    <p class="also">Il dataset è già su Hugging Face? <a href="https://huggingface.co/spaces/MaxAlone/parquet-edit">Controllalo da lì</a>: basta il nome.</p>
-    <div class="get" id="scarica">
-      <h2>Oppure installalo</h2>
-      <ul>
-        <li>
-          <ms-store-badge productid="9n03n290fcqt" productname="Parquet Edit" window-mode="full" theme="auto" size="large" language="it" animation="on">
+    <img class="shot" src="img/hero.png" width="908" height="580" alt="Il riquadro con la spiegazione di un problema, il pulsante che lo corregge e, sotto, il messaggio della conversazione da cambiare">
+  </div>
+</header>
+
+<main>
+  <section class="get" id="scarica">
+    <h2>Scegli dove usarlo</h2>
+    <p class="lead">I controlli sui dataset sono gli stessi ovunque. L'app per Windows e Linux è anche un editor completo.</p>
+    <ul>
+      <li>
+        <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M5 17h38M11 12.5h.01M16 12.5h.01"/></svg></div>
+        <h3>Windows</h3>
+        <p><strong>Versione 1.7.0</strong> Dal Microsoft Store, che la aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
+        <ms-store-badge productid="9n03n290fcqt" productname="Parquet Edit" window-mode="full" theme="auto" size="large" language="it" animation="on">
             <a class="button" href="https://apps.microsoft.com/detail/9N03N290FCQT">Scarica per Windows</a>
           </ms-store-badge>
-          <p><strong>Versione 1.7.0</strong> Dal Microsoft Store, che la aggiorna da solo. Windows 10 versione 2004 o successiva.</p>
-        </li>
-        <li>
-          <a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.7.0/ParquetEdit-1.7.0-x86_64.AppImage">Scarica per Linux</a>
-          <p><strong>Versione 1.7.0</strong> AppImage da 100 MB, per sistemi x86_64.</p>
-        </li>
-        <li>
-          <a class="button" href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Plugin per VS&nbsp;Code</a>
-          <p><strong>Versione 0.4.0</strong> Sul tuo computer e sui server remoti.</p>
-        </li>
-        <li>
-          <a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Plugin per <span>code-server</span></a>
-          <p><strong>Versione 0.4.0</strong> VS Code nel browser, anche da Open OnDemand.</p>
-        </li>
-        <li>
-          <a class="button" href="https://pypi.org/project/parquet-edit-jupyterlab/">Estensione per JupyterLab</a>
-          <p><strong>Versione 0.4.1</strong> Per JupyterLab 4, su Linux.</p>
-        </li>
-      </ul>
+      </li>
+      <li>
+        <div class="logo"><img src="img/logo-tux.png" alt=""></div>
+        <h3>Linux</h3>
+        <p><strong>Versione 1.7.0</strong> AppImage da 100 MB, per sistemi x86_64.</p>
+        <a class="button" href="https://github.com/maxalone/Parquet-Edit/releases/download/v1.7.0/ParquetEdit-1.7.0-x86_64.AppImage">Scarica per Linux</a>
+      </li>
+      <li>
+        <div class="logo"><img src="img/logo-jupyter.svg" alt=""></div>
+        <h3>JupyterLab</h3>
+        <p><strong>Versione 0.4.1</strong> Per JupyterLab 4, su Linux.</p>
+        <a class="button" href="https://pypi.org/project/parquet-edit-jupyterlab/">Apri su PyPI</a>
+      </li>
+      <li>
+        <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 13 5 24l11 11M32 13l11 11-11 11M27 9l-6 30"/></svg></div>
+        <h3>VS Code</h3>
+        <p><strong>Versione 0.4.0</strong> Sul tuo computer e sui server remoti.</p>
+        <a class="button" href="https://marketplace.visualstudio.com/items?itemName=Tangrampage.chat-dataset-checks">Apri il Marketplace</a>
+      </li>
+      <li>
+        <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="7" width="36" height="14" rx="3"/><rect x="6" y="27" width="36" height="14" rx="3"/><path d="M13 14h.01M13 34h.01M21 14h14M21 34h14"/></svg></div>
+        <h3>code-server</h3>
+        <p><strong>Versione 0.4.0</strong> VS Code nel browser, anche da Open OnDemand.</p>
+        <a class="button" href="https://open-vsx.org/extension/Tangrampage/chat-dataset-checks">Vedi su Open VSX</a>
+      </li>
+      <li>
+        <div class="logo"><img src="img/logo-huggingface.svg" alt=""></div>
+        <h3>Hugging Face</h3>
+        <p><strong>Senza installare niente</strong> Per i dataset pubblici che sono già lì: basta il nome.</p>
+        <a class="button" href="https://huggingface.co/spaces/MaxAlone/parquet-edit">Apri lo Space</a>
+      </li>
+    </ul>
       <div class="how">
         <details>
           <summary>Come avviarlo su Linux</summary>
@@ -99,12 +120,9 @@
           <pre><code>pip install parquet-edit-jupyterlab</code></pre>
         </details>
       </div>
-    </div>
     <p class="release"><a href="#novita">Novità dell'app 1.7.0</a> <a href="#novita-plugin">Novità del plugin 0.4.0</a> <a href="#novita-jupyterlab">Estensione 0.4.1 per JupyterLab</a> Per Mac non c'è ancora un pacchetto. <a href="https://github.com/maxalone/Parquet-Edit">Il codice è su GitHub</a>.</p>
-  </div>
-</header>
+  </section>
 
-<main>
   <section id="novita" class="news">
     <h2>Novità dell'app 1.7.0</h2>
     <p class="lead">Un solo pulsante fa tutti i controlli. Dopo il salvataggio, un report dice che cosa hai trovato e che cosa è cambiato nel file.</p>
@@ -269,6 +287,7 @@
   <a href="changelog.html">Changelog</a>
   <a href="privacy.html">Privacy</a>
   <a href="https://github.com/maxalone/Parquet-Edit/issues">Assistenza</a>
+  <p>Linux è un marchio di Linus Torvalds. Jupyter e i suoi loghi sono marchi di LF Charities. Windows e Visual Studio Code sono marchi di Microsoft. Il nome e il logo Hugging Face appartengono a Hugging Face. Il pinguino Tux è di Larry Ewing, ridisegnato da Garrett LeSage e IFo Hancroft. Nessuno di loro ha approvato o sponsorizza Parquet Edit.</p>
 </footer>
 </body>
 </html>

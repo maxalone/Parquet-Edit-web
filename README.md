@@ -32,6 +32,8 @@ Prove in locale: `python -m http.server`, poi http://localhost:8000/browser.html
 
 [MaxAlone/parquet-edit](https://huggingface.co/spaces/MaxAlone/parquet-edit) è la stessa pagina, con in più l'elenco dei file di un dataset pubblico. Ha il proprio testo in `space/` (`page.html`, `hf.js`, `hf.css`, `README.md`) e riusa `browser/`, senza `stats.js`: non conta le visite. `python tools/space.py <uscita>` scrive in `<uscita>/space` la cartella da caricare e in `<uscita>/prova.html` la stessa pagina in un file solo. Va ricaricato quando cambia `browser/`. La sua regola di sicurezza permette di contattare solo Hugging Face; se cambia, aggiornare `privacy.html` e `en/privacy.html`.
 
+Loghi nella sezione «Scegli dove usarlo» (`img/logo-*`): solo quelli che il proprietario permette di usare, senza modifiche e salvati nel sito. Jupyter da jupyter/design, Hugging Face da huggingface.co/brand, Tux da garrett/Tux. Microsoft non permette di usare l'icona di VS Code per promuovere un'estensione né il logo di Windows senza licenza: lì ci sono icone nostre. `img/hero*.png` è un ritaglio di `img/plugin*.png`.
+
 Font: Schibsted Grotesk, licenza SIL OFL (`fonts/OFL.txt`).
 
 Statistiche: Matomo (sito 3) in tutte le pagine, senza cookie; in `browser.html` con `browser/stats.js`. Se cambia la configurazione, aggiornare `privacy.html` e `en/privacy.html`.
