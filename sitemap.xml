@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://parquetedit.tangram.page/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/browser.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/browser.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/browser.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/browser.html"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/en/browser.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/browser.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/browser.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/browser.html"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/changelog.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/en/changelog.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://parquetedit.tangram.page/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://parquetedit.tangram.page/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parquetedit.tangram.page/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parquetedit.tangram.page/privacy.html"/>
+  </url>
+</urlset>

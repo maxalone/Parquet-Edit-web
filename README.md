@@ -34,6 +34,8 @@ Prove in locale: `python -m http.server`, poi http://localhost:8000/browser.html
 
 Loghi nella sezione «Scegli dove usarlo» (`img/logo-*`): solo quelli che il proprietario permette di usare, senza modifiche e salvati nel sito. Jupyter da jupyter/design, Hugging Face da huggingface.co/brand, Tux da garrett/Tux. Microsoft non permette di usare l'icona di VS Code per promuovere un'estensione né il logo di Windows senza licenza: lì ci sono icone nostre. `img/hero*.png` è un ritaglio di `img/plugin*.png`.
 
+Motori di ricerca: `sitemap.xml` elenca le pagine nelle due lingue, da aggiornare quando se ne aggiunge o toglie una. In testa a `index.html` e `en/index.html` ci sono i dati strutturati (JSON-LD), senza numero di versione: la descrizione deve restare uguale a quella della pagina.
+
 Font: Schibsted Grotesk, licenza SIL OFL (`fonts/OFL.txt`).
 
 Statistiche: Matomo (sito 3) in tutte le pagine, senza cookie; in `browser.html` con `browser/stats.js`. Se cambia la configurazione, aggiornare `privacy.html` e `en/privacy.html`.
